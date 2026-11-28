@@ -1,0 +1,66 @@
+{
+  "asOf": "2026-11-28",
+  "followers": {
+    "youtube": 30200,
+    "x": 13800,
+    "civitai": 14836,
+    "instagram": 1943,
+    "tiktok": 900,
+    "suno": 442,
+    "soundcloud": 97
+  },
+  "impressions": {
+    "youtubeLifetime": 49035063,
+    "x12mo": 12200000,
+    "civitaiSinceAug17": 2166992
+  },
+  "views": {
+    "youtubeLifetime": 10220299,
+    "instagram90d": 218779,
+    "tiktok365d": 141500,
+    "sunoPlays": 110286
+  },
+  "awards": 7,
+  "malfoid": {
+    "malfoid1": 848891,
+    "malfoid2": 634984,
+    "malfoid3": 481595
+  },
+  "civitai": {
+    "reactions": 863822,
+    "generations": 352562,
+    "downloads": 54526,
+    "models": 104,
+    "guideRank": 33,
+    "articles": 42,
+    "articleViews": 35543
+  },
+  "_sources": {
+    "youtube": {
+      "lastOk": "2026-11-28"
+    },
+    "youtube_videos": {
+      "lastOk": "2026-11-28"
+    },
+    "civitai": {
+      "lastOk": "2026-11-28"
+    },
+    "tiktok": {
+      "lastOk": "2026-11-28"
+    },
+    "soundcloud": {
+      "lastOk": "2026-11-28"
+    },
+    "suno": {
+      "lastOk": "2026-11-28"
+    }
+  },
+  "manualAsOf": "2026-11-28",
+  "_manual": {
+    "x": "2026-11-28",
+    "instagram": "2026-11-28",
+    "tiktokViews": "2026-11-28",
+    "youtubeImpressions": "2026-11-28",
+    "civitaiImpressions": "2026-11-28"
+  }
+}

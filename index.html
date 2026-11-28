@@ -1,2447 +1,960 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>schmede_ai // AI Filmmaker & Generative Artist</title>
-<meta name="description" content="schmede_ai — AI filmmaker and generative artist. LoRA training, ComfyUI workflows, AI-generated musicals, fake trailers, and dark satire. Award-winning creator on Civitai." />
-<meta name="author" content="schmede_ai" />
-<meta name="keywords" content="schmede_ai, schmede, AI filmmaker, generative artist, LoRA training, ComfyUI, AI video, Civitai, Vidu" />
-<link rel="canonical" href="https://schmede-ai.github.io/" />
-
-<!-- Open Graph / social sharing -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>schmede_ai // AI filmmaker</title>
+<meta name="description" content="I make unregistered axolotls and anti-HOA propaganda. Also: WRATH, an original grimdark series, 100+ published models, and the workflows behind them.">
+<meta name="darkreader-lock"><!-- the site is already dark: tells the Dark Reader extension to leave it alone -->
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="schmede_ai" />
 <meta property="og:title" content="schmede_ai // AI Filmmaker · Gen Artist" />
-<meta property="og:description" content="AI filmmaker with 7 festival wins (1st at Vidu x Civitai). 100+ published models. Writing on the craft. Builds the workflows, not just the prompts." />
+<meta property="og:description" content="I make unregistered axolotls and anti-HOA propaganda. Also: WRATH, an original grimdark series, 100+ published models, and the workflows behind them." />
 <meta property="og:url" content="https://schmede-ai.github.io/" />
-<!-- OG card: 1.91:1 banner — optimized for Discord, Telegram, LinkedIn, Facebook, Twitter -->
-<meta property="og:image" content="https://schmede-ai.github.io/og-card.jpg" />
-<meta property="og:image:secure_url" content="https://schmede-ai.github.io/og-card.jpg" />
+<meta property="og:image" content="https://schmede-ai.github.io/og-card-v3.jpg" />
+<meta property="og:image:secure_url" content="https://schmede-ai.github.io/og-card-v3.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="schmede_ai — AI filmmaker and generative artist" />
-
-<!-- Twitter card -->
+<meta property="og:image:alt" content="schmede_ai: AI filmmaker and generative artist" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@schmede_AI" />
 <meta name="twitter:creator" content="@schmede_AI" />
 <meta name="twitter:title" content="schmede_ai // AI Filmmaker · Gen Artist" />
-<meta name="twitter:description" content="AI filmmaker with 7 festival wins (1st at Vidu x Civitai). 100+ published models. Writing on the craft. Builds the workflows, not just the prompts." />
-<meta name="twitter:image" content="https://schmede-ai.github.io/og-card.jpg" />
-<meta name="twitter:image:alt" content="schmede_ai — AI filmmaker and generative artist" />
-
-<!-- Structured data (Person schema) — helps Google build a knowledge panel for 'schmede_ai' -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "schmede",
-  "alternateName": ["schmede_ai", "schmede_AI", "Schmede"],
-  "url": "https://schmede-ai.github.io/",
-  "image": "https://schmede-ai.github.io/avatar.png",
-  "jobTitle": "AI Filmmaker & Generative Artist",
-  "description": "AI filmmaker and generative artist. LoRA training, ComfyUI workflows, AI-generated musicals, fake trailers, and dark satire.",
-  "sameAs": [
-    "https://www.youtube.com/@schmede_AI",
-    "https://x.com/schmede_AI",
-    "https://civitai.com/user/schmede"
-  ]
-}
-</script>
-
-<link rel="icon" type="image/png" sizes="256x256" href="favicon.png">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-
-<!-- Performance: warm up connections to every third-party host we hit during load.
-     Preconnect opens TCP+TLS early; dns-prefetch is a cheaper fallback for older browsers. -->
+<meta name="twitter:description" content="I make unregistered axolotls and anti-HOA propaganda. Also: WRATH, an original grimdark series, 100+ published models, and the workflows behind them." />
+<meta name="twitter:image" content="https://schmede-ai.github.io/og-card-v3.jpg" />
+<meta name="twitter:image:alt" content="schmede_ai: AI filmmaker and generative artist" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://image.civitai.com" crossorigin>
-<link rel="preconnect" href="https://i.ytimg.com" crossorigin>
-<link rel="preconnect" href="https://img.youtube.com" crossorigin>
-<link rel="preconnect" href="https://www.youtube.com">
-<link rel="dns-prefetch" href="https://civitai.red">
-<link rel="dns-prefetch" href="https://civitai.com">
-
-<!-- LCP hint: avatar.png is the hero image, prioritize its fetch -->
-<link rel="preload" as="image" href="avatar.png" fetchpriority="high">
-
-<!-- Dropped Inter 700 (wasn't used in CSS); Inter 400/600/900 + JetBrains Mono 400/600/700 only -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
   :root {
-    --bg: #0a0a0b;
-    --bg-2: #13131a;
-    --ink: #ece9e4;
-    --ink-dim: #8a8a95;
-    --accent: #ff2e63;
-    --accent-2: #c2f970;
-    --border: #23232b;
-    --mono: "JetBrains Mono", "Fira Code", Menlo, monospace;
-    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bg: #09090a;
+    --bg-2: #111113;
+    --ink: #eeeae3;
+    --ink-2: #a9a6a0;
+    --ink-3: #6d6b67;
+    --line: #232326;
+    --hot: #ff3355;
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Inter", -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", Menlo, monospace;
+    /* WRATH plate tokens (from design_system/colors_and_type.css) */
+    --w-shadow: #120e08;
+    --w-shadow-ink: #2a2016;
+    --w-text: #d8c9a8;
+    --w-muted: #9a8968;
+    --w-high: #e8d9b8;
+    --w-gilt: #a07a24;
+    --w-gilt-bright: #d9b56a;
+    --w-rubric: #9a2a2a;
+    /* Malfoid tokens */
+    --m-bg: #0b1210;
+    --m-bg-2: #101a17;
+    --m-ink: #e6ece8;
+    --m-dim: #8fa39b;
+    --m-accent: #5fc79a;
+    --m-line: #1d2a26;
+    --pad: clamp(20px, 5vw, 72px);
+    --max: 1320px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html {
-    scroll-behavior: smooth;
-    background-color: var(--bg);   /* fallback so page is dark before bg-layer paints */
-  }
-  body {
-    background-color: transparent; /* let .bg-layer show through */
-    color: var(--ink);
-    font-family: var(--sans);
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  section, footer { scroll-margin-top: 64px; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+  .mono { font-family: var(--mono); }
 
-  /* Fixed colored glows — anchored to the viewport, zero scroll rate (you like these). */
-  .bg-layer {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -2;
+  /* ---------- NAV ---------- */
+  .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  .nav.solid { background: rgba(9,9,10,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; letter-spacing: .04em; }
+  .brand img { width: 28px; height: 28px; border-radius: 50%; }
+  .nav-links { display: flex; gap: 28px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-2); }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; padding: 9px 16px; border: 1px solid var(--ink); border-radius: 999px; }
+  .nav-cta:hover { background: var(--ink); color: var(--bg); }
+  @media (max-width: 760px) { .nav-links { display: none; } }
+  .nav-right { display: flex; align-items: center; gap: 22px; }
+  .nav-social { display: flex; align-items: center; gap: 14px; }
+  .nav-social a, .platforms a .ic, .socials a .ic { color: var(--ink-3); transition: color .2s; }
+  .nav-social a:hover { color: var(--ink); }
+  .ic svg { width: 16px; height: 16px; display: block; fill: currentColor; }
+  .nav-social svg { width: 17px; height: 17px; display: block; fill: currentColor; }
+  .platforms a { align-items: center; }
+  .platforms a .ic svg { width: 14px; height: 14px; }
+  .platforms a:hover .ic, .socials a:hover .ic { color: var(--hot); }
+  .socials a { display: inline-flex; align-items: center; gap: 7px; }
+  .socials a .ic svg { width: 13px; height: 13px; }
+  @media (max-width: 1240px) { .nav-links { gap: 18px; font-size: 11px; } }
+  @media (max-width: 1060px) { .nav-social { display: none; } }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
+  .wall { position: absolute; inset: -4% -10%; z-index: -2; display: flex; flex-direction: column; gap: 14px; transform: rotate(-4deg); opacity: .42; }
+  .wall-row { display: flex; gap: 14px; width: max-content; animation: drift 120s linear infinite; }
+  .wall-row:nth-child(2) { animation-direction: reverse; animation-duration: 150s; }
+  .wall-row:nth-child(3) { animation-duration: 135s; }
+  .wall-row:nth-child(4) { animation-direction: reverse; animation-duration: 165s; }
+  .wall-row img { width: 320px; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; filter: saturate(.85); }
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .wall-row { animation: none; } }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
     background:
-      radial-gradient(circle at 15% 5%,  rgba(255, 46, 99, 0.28) 0%, transparent 55%),
-      radial-gradient(circle at 85% 95%, rgba(194, 249, 112, 0.18) 0%, transparent 55%),
-      radial-gradient(circle at 50% 50%, rgba(255, 46, 99, 0.06) 0%, transparent 70%);
-  }
+      radial-gradient(120% 80% at 20% 100%, rgba(9,9,10,.97) 30%, rgba(9,9,10,.55) 70%, rgba(9,9,10,.35) 100%),
+      linear-gradient(to bottom, rgba(9,9,10,.75) 0%, rgba(9,9,10,0) 25%, rgba(9,9,10,0) 60%, rgba(9,9,10,1) 100%); }
+  .hero .wrap { width: 100%; padding-top: 120px; padding-bottom: clamp(48px, 8vh, 96px); }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
+  .kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 12px var(--hot); }
+  .name-row { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 36px); margin: 18px 0 26px; }
+  .name-mark { height: clamp(46px, 8.2vw, 128px); width: auto; flex: none; display: block; }
+  .name { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 12.6vw, 192px); line-height: .82; letter-spacing: -.035em; margin-left: -0.04em; white-space: nowrap; }
+  .name em { font-style: italic; color: var(--hot); }
+  .name .ai { color: var(--ink-2); }
+  .lede { font-family: var(--serif); font-size: clamp(26px, 3.2vw, 44px); line-height: 1.12; max-width: 18ch; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: end; }
+  .hero-side { display: flex; flex-direction: column; gap: 18px; max-width: 520px; justify-self: end; }
+  .hero-side p { color: var(--ink-2); font-size: 15px; }
+  .hero-side .burn { font-family: var(--serif); font-size: 22px; line-height: 1.25; color: var(--ink); border-left: 2px solid var(--hot); padding-left: 16px; }
+  .burn span { color: var(--ink-3); }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+  .btn { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; padding: 13px 20px; border-radius: 999px; border: 1px solid var(--ink); transition: background .2s, color .2s; }
+  .btn.fill { background: var(--ink); color: var(--bg); }
+  .btn:hover { background: var(--hot); border-color: var(--hot); color: #fff; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 28px; } .hero-side { justify-self: start; } }
 
-  /* Fixed film-grain overlay — anchored to viewport, content scrolls past it.
-     Adds cinematic texture without interfering with readability. */
-  .grain-overlay {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 200;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.65'/%3E%3C/svg%3E");
-    background-size: 200px;
-    opacity: 0.09;
-    mix-blend-mode: screen;
-  }
-  a { color: var(--accent-2); text-decoration: none; transition: opacity 0.2s; }
-  /* Only dim plain inline text links on hover. Component links (cards, thumbs, nav)
-     manage their own hover states so we don't fight them. */
-  p a:hover, li a:hover, .section-desc a:hover, .footer-note a:hover { opacity: 0.7; }
-  /* Keyboard focus: consistent accent ring across all interactive elements */
-  a:focus-visible, button:focus-visible {
-    outline: 2px solid var(--accent-2);
-    outline-offset: 3px;
-    border-radius: 3px;
-  }
+  /* ---------- STATS ---------- */
+  .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg); }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 34px 0 30px; border-right: 1px solid var(--line); padding-left: 28px; }
+  .stat:first-child { padding-left: 0; }
+  .stat:last-child { border-right: 0; }
+  .stat-num { font-family: var(--serif); font-size: clamp(44px, 5.6vw, 78px); line-height: 1; letter-spacing: -.02em; }
+  .stat-num sup { font-family: var(--mono); font-size: .28em; vertical-align: top; margin-left: 4px; color: var(--hot); }
+  .stat-label { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin-top: 10px; }
+  .stat-sub { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
+  .platforms { display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 18px 0 22px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+  .platforms a { display: inline-flex; gap: 8px; align-items: baseline; }
+  .platforms a b { color: var(--ink); font-weight: 500; }
+  .platforms a:hover b { color: var(--hot); }
+  .asof { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); padding-bottom: 20px; line-height: 1.6; }
+  @media (max-width: 860px) { .stats-grid { grid-template-columns: 1fr 1fr; } .stat { padding-left: 0 !important; padding-right: 12px; border-right: 0; border-bottom: 1px solid var(--line); } .stat:nth-child(odd) { border-right: 1px solid var(--line); } .stat:nth-child(even) { padding-left: 20px !important; } }
 
-  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  /* ---------- PARTNERS ---------- */
+  .partners { padding: 26px 0 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; }
+  .partners .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  .partners a { font-family: var(--sans); font-weight: 600; font-size: 15px; color: var(--ink-2); letter-spacing: -.01em; }
+  .partners a:hover { color: var(--ink); }
 
-  /* Hero */
-  .hero { padding: 80px 0 60px; border-bottom: 1px solid var(--border); }
-  .hero-top { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; flex-wrap: wrap; }
-  .avatar {
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    border: 2px solid var(--accent);
-    background: var(--bg-2);
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-  .hero .tag {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--accent);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-  .hero h1 {
-    font-family: var(--sans);
-    font-size: clamp(56px, 10vw, 108px);
-    font-weight: 900;
-    line-height: 0.95;
-    letter-spacing: -4px;
-    margin-bottom: 16px;
-  }
-  .hero h1 .glitch { color: var(--accent); }
-  .hero .lede {
-    font-size: clamp(18px, 2.2vw, 22px);
-    color: var(--ink);
-    max-width: 640px;
-    margin-bottom: 14px;
-  }
-  .hero .origin {
-    font-size: 16px;
-    font-style: italic;
-    color: var(--ink-dim);
-    max-width: 880px;
-    margin-bottom: 24px;
-    line-height: 1.55;
-  }
-  /* Origin row: italic origin line with axolotl carousel floated absolutely to the right.
-     Carousel is out of flow so it never affects hero text line heights or spacing. */
-  .origin-row {
-    position: relative;
-    max-width: 880px;
-    margin-bottom: 24px;
-  }
-  .origin-row .origin {
-    margin-bottom: 0;
-  }
-  .axo-carousel {
-    position: absolute;
-    top: 50%;
-    right: -148px;            /* 120px slot + 28px gap, lives in the gutter outside the 880px origin column */
-    transform: translateY(-50%);
-    width: 120px;
-    text-align: center;
-    z-index: 2;
-  }
-  .axo-slot {
-    display: block;
-    width: 120px;
-    height: 120px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-    background: #000;
-    position: relative;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-  .axo-slot:hover {
-    border-color: var(--accent);
-    transform: translateY(-1px);
-    opacity: 1;
-  }
-  .axo-slot video,
-  .axo-slot img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  /* Double-buffered carousel videos: both stacked in the slot, crossfade via opacity.
-     Incoming video is only set to .active once its first frame is loaded, so you
-     never see the black flash from a reloading <video> element. */
-  .axo-slot video {
-    opacity: 0;
-    transition: opacity 0.5s ease;
-  }
-  .axo-slot video.active {
-    opacity: 1;
-  }
-  .axo-name {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--ink-dim);
-    margin-top: 8px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    line-height: 1.3;
-    height: 26px;             /* stable 2-line reserve so "Illustrious" doesn't shift carousel height */
-    overflow: hidden;
-  }
-  .axo-dots {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 4px;
-  }
-  .axo-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--border);
-    cursor: pointer;
-    transition: background 0.2s;
-    border: 0;
-    padding: 0;
-  }
-  .axo-dot.active { background: var(--accent); }
-  .axo-dot:hover { background: var(--ink-dim); }
-  /* Hover tweak: remove translate compound when hovering on smaller-viewport static layout */
-  @media (max-width: 1048px) {
-    .origin-row { max-width: 100%; }
-    .axo-carousel {
-      position: static;
-      transform: none;
-      right: auto;
-      margin: 20px auto 0;
-    }
-    .axo-slot:hover { transform: translateY(-1px); }
-  }
-  .partners {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-  }
-  .partner-badge {
-    font-family: var(--mono);
-    font-size: 11px;
-    padding: 5px 10px;
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    color: var(--ink-dim);
-    background: var(--bg-2);
-    text-decoration: none;
-    transition: color 0.15s, border-color 0.15s;
-  }
-  a.partner-badge:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-    opacity: 1;
-  }
-  .partner-badge.label { color: var(--accent-2); border-color: var(--accent-2); }
+  /* ---------- SHARED TILE ---------- */
+  .tile { position: relative; display: block; cursor: pointer; }
+  .tile .frame { position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: 4px; background: #000; }
+  .tile .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .4s; }
+  .tile:hover .frame img { transform: scale(1.035); }
+  .tile .play { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity .25s; background: rgba(0,0,0,.25); }
+  .tile:hover .play, .tile:focus-visible .play { opacity: 1; }
+  .tile .play i { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; }
+  .tile .play i::after { content: ""; border-left: 16px solid #111; border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+  .tile .dur { position: absolute; right: 8px; bottom: 8px; font-family: var(--mono); font-size: 11px; background: rgba(0,0,0,.75); padding: 2px 6px; border-radius: 3px; color: #fff; }
+  .tile .cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; align-items: baseline; }
 
-  /* Sections */
-  section { padding: 64px 0; border-bottom: 1px solid var(--border); }
-  .section-header {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    margin-bottom: 32px;
-  }
-  .section-num {
-    font-family: var(--mono);
-    color: var(--accent);
-    font-size: 14px;
-  }
-  .section-title {
-    font-family: var(--mono);
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-  }
-  .section-desc { color: var(--ink-dim); font-size: 14px; margin-top: 4px; }
+  /* ---------- WRATH ---------- */
+  .wrath { background: var(--w-shadow); color: var(--w-text); position: relative; padding: clamp(80px, 12vw, 150px) 0 clamp(70px, 10vw, 120px); }
+  .wrath::before { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 50% at 50% 0%, rgba(217,181,106,.10), transparent 70%); pointer-events: none; }
+  .sec-tag { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+  .wrath .sec-tag { color: var(--w-gilt-bright); }
+  .wrath-head { text-align: center; position: relative; }
+  .wrath-title { font-family: "Cinzel", serif; font-weight: 600; font-size: clamp(72px, 14vw, 200px); letter-spacing: .14em; line-height: 1; color: var(--w-high); margin: 22px 0 8px; padding-left: .14em; text-shadow: 0 0 60px rgba(217,181,106,.15); }
+  .wrath-tagline { font-family: "EB Garamond", serif; font-style: italic; font-size: clamp(22px, 2.4vw, 30px); color: var(--w-gilt-bright); }
+  .rule { width: 120px; height: 1px; background: linear-gradient(90deg, transparent, var(--w-gilt), transparent); margin: 30px auto; }
+  .wrath-desc { font-family: "EB Garamond", serif; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.5; max-width: 40ch; margin: 0 auto; color: var(--w-text); }
+  .wrath-facts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 34px; margin-top: 30px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--w-muted); }
+  .wrath-facts b { color: var(--w-high); font-weight: 500; }
+  .wrath-feature { display: grid; grid-template-columns: 2fr 1fr; gap: 22px; margin-top: clamp(50px, 7vw, 80px); }
+  .wrath-feature .side { display: grid; gap: 22px; align-content: start; }
+  .wrath .tile .frame { border: 1px solid rgba(160,122,36,.35); }
+  .wrath .tile:hover .frame { border-color: var(--w-gilt-bright); }
+  .wrath .t-latin { font-family: "Cinzel", serif; font-size: 15px; letter-spacing: .08em; color: var(--w-high); }
+  .wrath .feature-tile .t-latin { font-size: 22px; }
+  .wrath .t-en { font-family: "EB Garamond", serif; font-style: italic; color: var(--w-muted); font-size: 15px; }
+  .wrath .t-meta { font-family: var(--mono); font-size: 11px; color: var(--w-muted); letter-spacing: .06em; white-space: nowrap; }
+  .wrath-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 34px; }
+  .wrath-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 56px; }
+  .wrath-links a { font-family: "Cinzel", serif; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; padding: 13px 22px; border: 1px solid rgba(160,122,36,.6); color: var(--w-high); }
+  .wrath-links a:hover { background: var(--w-gilt); color: var(--w-shadow); border-color: var(--w-gilt); }
+  @media (max-width: 900px) { .wrath-feature { grid-template-columns: 1fr; } .wrath-row { grid-template-columns: 1fr 1fr; } }
 
-  /* Hero craft lines — compact block under the tagline */
-  .hero-craft {
-    max-width: 880px;
-    margin-top: -8px;
-    margin-bottom: 24px;
-    border-left: 2px solid var(--accent);
-    padding-left: 16px;
-  }
-  .craft-line {
-    font-family: var(--mono);
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--ink);
-    margin-bottom: 4px;
-    text-wrap: pretty;
-  }
-  .craft-line.dim { color: var(--ink-dim); }
-  .craft-line.burn { color: var(--accent-2); margin-top: 8px; }
+  /* ---------- MALFOID ---------- */
+  .malfoid { background: var(--m-bg); color: var(--m-ink); padding: clamp(80px, 11vw, 140px) 0; border-top: 1px solid var(--m-line); }
+  .malfoid .sec-tag { color: var(--m-accent); }
+  .m-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; }
+  .m-title { font-family: var(--serif); font-style: italic; font-size: clamp(80px, 12vw, 176px); line-height: .9; letter-spacing: -.02em; margin-top: 16px; }
+  .m-sub { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 30px); color: var(--m-dim); margin-top: 10px; }
+  .m-craft { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--m-line); }
+  .m-craft li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--m-line); font-size: 15px; color: var(--m-ink); }
+  .m-craft li span { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--m-accent); padding-top: 3px; }
+  .m-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: clamp(48px, 6vw, 70px); }
+  .malfoid .tile .frame { border-radius: 6px; }
+  .m-name { font-family: var(--serif); font-size: 22px; line-height: 1.15; }
+  .m-views { font-family: var(--mono); font-size: 12px; color: var(--m-accent); white-space: nowrap; }
+  .m-views small { color: var(--m-dim); }
+  .m-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
+  .m-links a { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--m-line); background: var(--m-bg-2); }
+  .m-links a:hover { border-color: var(--m-accent); color: var(--m-accent); }
+  @media (max-width: 900px) { .m-head { grid-template-columns: 1fr; gap: 28px; } .m-grid { grid-template-columns: 1fr; } }
 
-  /* Awards grid */
-  .awards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 16px;
-  }
-  .award-card {
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-    transition: transform 0.2s, border-color 0.2s;
-    display: flex;
-    flex-direction: column;
-  }
-  .award-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
-  }
-  .award-thumb {
-    aspect-ratio: 16/9;
-    background: #000 center/cover no-repeat;
-    position: relative;
-    display: block;
-    text-decoration: none;
-    cursor: pointer;
-    transition: opacity 0.2s;
-  }
-  .award-thumb:hover { opacity: 0.88; }
-  .award-thumb:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  .award-thumb.placeholder {
-    background: linear-gradient(135deg, #1a1a22, #0f0f14);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--mono);
-    color: var(--ink-dim);
-    font-size: 12px;
-  }
-  .award-medal {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    font-size: 22px;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
-  }
-  .award-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
-  .award-event {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--accent);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-  .award-title {
-    font-weight: 600;
-    font-size: 15px;
-    margin-bottom: 4px;
-  }
-  .award-prize { color: var(--ink-dim); font-size: 13px; flex: 1; }
-  .award-links {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
-    font-family: var(--mono);
-    font-size: 11px;
-  }
-  .award-links a {
-    color: var(--accent-2);
-    border: 1px solid var(--border);
-    padding: 3px 8px;
-    border-radius: 3px;
-  }
-  .award-links a.todo { color: var(--ink-dim); border-style: dashed; pointer-events: none; }
+  /* ---------- FOOTER ---------- */
+  .next { padding: 70px 0; border-top: 1px solid var(--line); }
+  .next p { font-family: var(--mono); font-size: 12px; color: var(--ink-3); letter-spacing: .06em; }
+  footer { border-top: 1px solid var(--line); padding: 56px 0 40px; }
+  .foot { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: end; }
+  .foot h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 84px); line-height: .95; }
+  .foot .email { font-family: var(--mono); font-size: 15px; color: var(--ink); border-bottom: 1px solid var(--hot); padding-bottom: 2px; display: inline-block; margin-top: 18px; }
+  .socials { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--mono); font-size: 12px; color: var(--ink-2); justify-content: flex-end; max-width: 420px; }
+  .socials a:hover { color: var(--hot); }
+  .fine { margin-top: 48px; font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+  @media (max-width: 760px) { .foot { grid-template-columns: 1fr; } .socials { justify-content: flex-start; } }
 
-  /* Video embed grid */
-  .video-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 20px;
-  }
-  .video-wrap {
-    position: relative;
-    aspect-ratio: 16/9;
-    border-radius: 6px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-  .video-wrap iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-  .video-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--ink-dim);
-    margin-top: 8px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
+  /* ---------- MODAL ---------- */
+  .modal { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.92); display: none; place-items: center; padding: 4vw; }
+  .modal.open { display: grid; }
+  .modal .box { width: min(1280px, 100%); aspect-ratio: 16/9; background: #000; }
+  .modal iframe { width: 100%; height: 100%; border: 0; }
+  .modal .x { position: absolute; top: 18px; right: 22px; font-size: 34px; line-height: 1; color: #fff; background: none; border: 0; cursor: pointer; }
 
-  /* Civitai stats */
-  .stats-wrap {
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 32px;
-  }
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 24px;
-    margin-bottom: 20px;
-  }
-  .stats-grid.secondary {
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    gap: 20px;
-  }
-  .stat-num {
-    font-family: var(--mono);
-    font-size: 40px;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1;
-  }
-  .stat-num.small { font-size: 22px; color: var(--accent-2); }
-  .stat-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--ink-dim);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-top: 6px;
-  }
-  .stats-status {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--ink-dim);
-  }
-  .stats-status .dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent-2);
-    margin-right: 8px;
-    animation: pulse 2s infinite;
-  }
-  .stats-status.down .dot { background: var(--accent); }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-  .models-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 12px;
-    margin-top: 24px;
-  }
-  .model-card {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    overflow: hidden;
-    transition: border-color 0.2s;
-  }
-  .model-card:hover { border-color: var(--accent); }
-  .model-thumb { aspect-ratio: 1/1; background: #000 center/cover no-repeat; position: relative; overflow: hidden; }
-  .model-thumb video, .model-thumb img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .model-body { padding: 10px; }
-  .model-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-  .model-stats { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); }
+  .modal video { width: 100%; height: 100%; background: #000; display: block; }
 
-  /* Articles grid */
-  .articles-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
-  }
-  .article-card {
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.2s, border-color 0.2s;
-  }
-  .article-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-  .article-thumb {
-    aspect-ratio: 16/10;
-    background: #000 center/cover no-repeat;
-    position: relative;
-    overflow: hidden;
-  }
-  .article-thumb video, .article-thumb img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover; display: block;
-  }
-  .article-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
-  .article-title {
-    font-weight: 600;
-    font-size: 14px;
-    line-height: 1.35;
-    margin-bottom: 10px;
-    color: var(--ink);
-    flex: 1;
-  }
-  .article-meta {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--ink-dim);
-    display: flex;
-    gap: 12px;
-  }
-  .article-meta .views { color: var(--accent); }
-  .articles-loading {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--ink-dim);
-    padding: 32px;
-    text-align: center;
-    grid-column: 1 / -1;
-  }
+  /* ---------- GENERIC SECTION (neutral dark) ---------- */
+  .sec { padding: clamp(80px, 10vw, 130px) 0; border-top: 1px solid var(--line); }
+  .sec.alt { background: var(--bg-2); }
+  .sec .sec-tag { color: var(--hot); }
+  .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: clamp(40px, 5vw, 60px); }
+  .sec-title { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 8vw, 112px); line-height: .92; letter-spacing: -.02em; margin-top: 14px; }
+  .sec-desc { color: var(--ink-2); font-size: 16px; max-width: 46ch; justify-self: end; }
+  .sec-desc strong { color: var(--ink); font-weight: 500; }
+  @media (max-width: 860px) { .sec-head { grid-template-columns: 1fr; gap: 16px; } .sec-desc { justify-self: start; } }
 
-  /* Invite codes */
-  .codes-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
-  }
-  .code-card {
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent-2);
-    border-radius: 6px;
-    padding: 20px;
-  }
-  .code-platform {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--accent-2);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-  .code-perk { font-size: 15px; margin-bottom: 10px; }
-  .code-value {
-    font-family: var(--mono);
-    background: var(--bg);
-    padding: 8px 12px;
-    border-radius: 3px;
-    font-size: 13px;
-    color: var(--accent);
-    word-break: break-all;
-    border: 1px solid var(--border);
-    display: block;
-    margin-bottom: 10px;
-  }
-  .code-btn {
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 12px;
-    padding: 6px 14px;
-    background: var(--accent-2);
-    color: var(--bg);
-    border-radius: 3px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-  .code-btn:hover { opacity: 0.85; }
-  .code-note { font-size: 11px; color: var(--ink-dim); margin-top: 8px; font-style: italic; }
+  /* more work */
+  .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .more-grid .t-name { font-family: var(--serif); font-size: 21px; line-height: 1.2; }
+  .more-grid .t-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+  @media (max-width: 860px) { .more-grid { grid-template-columns: 1fr; } }
 
-  /* Contact */
-  .contact-wrap {
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 40px;
-    text-align: center;
-  }
-  .contact-label {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--ink-dim);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-  .contact-email {
-    font-family: var(--mono);
-    font-size: clamp(20px, 3vw, 32px);
-    color: var(--accent);
-    font-weight: 600;
-    letter-spacing: -0.5px;
-    display: inline-block;
-    padding: 4px 0;
-    border-bottom: 2px solid transparent;
-    transition: border-color 0.2s;
-  }
-  .contact-email:hover {
-    border-bottom-color: var(--accent);
-    opacity: 1;
-  }
-  .contact-note {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--ink-dim);
-    margin-top: 20px;
-    font-style: italic;
-  }
+  /* workflows */
+  .wf-feature { display: grid; grid-template-columns: 1.9fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--bg); }
+  .wf-feature .wf-media { position: relative; aspect-ratio: 16/9; background: #000; cursor: zoom-in; }
+  .wf-feature video, .wf-media img.poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .wf-feature .wf-body { padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 14px; border-left: 1px solid var(--line); }
+  .badge { align-self: flex-start; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--hot); padding: 4px 9px; border-radius: 3px; }
+  .wf-tag { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--hot); }
+  .wf-feature .wf-cap { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; }
+  .wf-feature .wf-note { font-size: 13.5px; color: var(--ink-3); }
+  .wf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
+  .wf-card { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--bg); transition: border-color .2s, transform .2s; }
+  .wf-card:hover { border-color: #3a3a40; transform: translateY(-2px); }
+  .wf-card .wf-media { position: relative; aspect-ratio: 16/9; background: #000 center/cover no-repeat; cursor: zoom-in; }
+  .wf-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
+  .wf-card.playing video { opacity: 1; }
+  .wf-card .wf-body { padding: 16px 18px 20px; }
+  .wf-card .wf-cap { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+  .craft { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 34px; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+  .craft b { color: var(--ink-2); font-weight: 500; }
+  @media (max-width: 960px) { .wf-feature { grid-template-columns: 1fr; } .wf-feature .wf-body { border-left: 0; border-top: 1px solid var(--line); } .wf-grid { grid-template-columns: 1fr; } }
 
-  /* Socials / footer */
-  footer {
-    padding: 48px 0;
-    text-align: center;
-  }
-  .socials {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-bottom: 16px;
-    font-family: var(--mono);
-    font-size: 13px;
-    letter-spacing: 0.5px;
-  }
-  .socials a {
-    color: var(--ink-dim);
-    text-decoration: none;
-    transition: color 0.15s;
-  }
-  .socials a:hover { color: var(--accent); }
-  .socials .sep { color: var(--border); user-select: none; }
-  .footer-note {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--ink-dim);
-  }
+  /* models */
+  .origin { display: grid; grid-template-columns: 300px 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; margin-bottom: clamp(40px, 5vw, 60px); }
+  .axo { position: relative; }
+  .axo-slot { display: block; position: relative; aspect-ratio: 1/1; border-radius: 6px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+  .axo-slot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .6s; }
+  .axo-slot video.on { opacity: 1; }
+  .axo-name { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-top: 10px; letter-spacing: .06em; }
+  .origin-text p { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 36px); line-height: 1.18; max-width: 26ch; }
+  .civ-stats { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: clamp(36px, 4vw, 50px); }
+  .civ-stats div { padding: 22px 0 20px; }
+  .civ-stats b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.2vw, 44px); line-height: 1; }
+  .civ-stats span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .models { columns: 5 210px; column-gap: 16px; }
+  @media (max-width: 560px) { .models { columns: 2; column-gap: 10px; } .model { margin-bottom: 10px; } .model .mb { padding: 8px 9px 10px; } .model .mn { font-size: 12.5px; } }
+  .model { break-inside: avoid; display: block; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--bg); transition: border-color .2s; }
+  .model:hover { border-color: var(--hot); }
+  .model video, .model img { width: 100%; height: auto; display: block; background: #000; }
+  .model .mb { padding: 11px 13px 13px; }
+  .model .mn { font-size: 13.5px; font-weight: 500; line-height: 1.3; }
+  .model .ms { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-top: 4px; }
+  .model .ms b { color: var(--hot); font-weight: 500; }
+  .more-link { display: inline-block; margin-top: 26px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--hot); padding-bottom: 3px; }
+  @media (max-width: 860px) { .origin { grid-template-columns: 1fr; } .axo { max-width: 300px; } .civ-stats { grid-template-columns: repeat(3, 1fr); } }
 
-  /* YouTube channel CTA */
-  .channel-cta {
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 32px;
-    text-align: center;
-  }
-  .channel-cta h3 {
-    font-family: var(--mono);
-    font-size: 24px;
-    margin-bottom: 8px;
-  }
-  .channel-cta p { color: var(--ink-dim); margin-bottom: 20px; }
-  .channel-cta .btn {
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 13px;
-    padding: 12px 24px;
-    background: var(--accent);
-    color: var(--ink);
-    border-radius: 3px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-  }
+  /* writing */
+  .articles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .article { display: block; }
+  .article .cover { aspect-ratio: 16/9; border-radius: 4px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+  .article .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .article:hover .cover img { transform: scale(1.04); }
+  .article .at { font-size: 15px; font-weight: 500; line-height: 1.3; margin-top: 12px; }
+  .article:hover .at { color: var(--hot); }
+  .article .av { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-top: 6px; }
+  @media (max-width: 960px) { .articles { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .articles { grid-template-columns: 1fr; } }
 
-  /* Workflows — ComfyUI node graph showcase */
-  .workflow-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 16px;
-  }
-  .workflow-card {
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-    transition: transform 0.2s, border-color 0.2s;
-    display: flex;
-    flex-direction: column;
-  }
-  .workflow-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
-  }
-  .workflow-thumb {
-    position: relative;
-    aspect-ratio: 16/9;
-    background: #000 center/cover no-repeat;
-    border-bottom: 1px solid var(--border);
-    cursor: zoom-in;
-    overflow: hidden;
-  }
-  .workflow-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transition: opacity 260ms ease;
-    pointer-events: none;
-    background: #000;
-  }
-  .workflow-thumb.is-previewing .workflow-video {
-    opacity: 1;
-  }
+  /* awards */
+  .awards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .award { background: var(--bg-2); display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 16px; align-items: center; border: 1px solid var(--line); border-radius: 6px; }
+  .award.feature { grid-column: 1 / -1; grid-template-columns: minmax(280px, 520px) 1fr; gap: clamp(20px, 3vw, 40px); padding: 20px; }
+  .award.feature .ev { font-size: clamp(30px, 3.4vw, 46px); }
+  .award.feature .place { font-size: 12px; }
+  @media (max-width: 680px) { .award.feature { grid-template-columns: 1fr; } }
+  .award .tile .frame { border-radius: 3px; }
+  .award .place { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--hot); }
+  .award .ev { font-family: var(--serif); font-size: 21px; line-height: 1.15; margin-top: 4px; }
+  .award .lk { display: flex; gap: 14px; margin-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+  .award .lk a:hover { color: var(--ink); }
+  @media (max-width: 1100px) { .awards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 680px) { .awards { grid-template-columns: 1fr; } }
+  .seen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: clamp(50px, 6vw, 70px); }
+  .seen-h { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-top: clamp(50px, 6vw, 70px); }
+  .seen { margin-top: 18px; }
+  @media (max-width: 680px) { .seen { grid-template-columns: 1fr; } }
 
-  /* Lightbox (used for workflow thumbnails — click to enlarge)
-     Styled to match the video modal for a consistent feel across the site. */
-  .lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 48px;
-    z-index: 1000;
-    cursor: zoom-out;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-  .lightbox.open { display: flex; opacity: 1; }
-  .lightbox-img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-    cursor: default;
-    transform: scale(0.97);
-    transition: transform 0.2s ease;
-  }
-  .lightbox.open .lightbox-img { transform: scale(1); }
-  .lightbox-video {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-    background: #000;
-    cursor: default;
-    transform: scale(0.97);
-    transition: transform 0.2s ease;
-  }
-  .lightbox.open .lightbox-video { transform: scale(1); }
-  .lightbox-close {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 2px solid rgba(255, 255, 255, 0.35);
-    color: #fff;
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-    transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
-    z-index: 10;
-  }
-  .lightbox-close:hover,
-  .lightbox-close:focus-visible {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-    transform: scale(1.08);
-    outline: none;
-  }
-  @media (max-width: 700px) {
-    .lightbox { padding: 16px; }
-    .lightbox-close {
-      top: 16px;
-      right: 16px;
-      width: 48px;
-      height: 48px;
-      font-size: 22px;
-      background: rgba(0, 0, 0, 0.8);
-    }
-  }
-  .workflow-body {
-    padding: 14px 16px;
-  }
-  .workflow-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--accent);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-  .workflow-caption {
-    font-size: 14px;
-    line-height: 1.45;
-    color: var(--ink);
-  }
-  .workflow-note {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--ink-dim);
-    margin-top: 16px;
-    text-align: right;
-  }
-  @media (max-width: 600px) {
-    .hero { padding: 60px 0 40px; }
-    section { padding: 48px 0; }
-  }
+  /* perks */
+  .perks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .perk { border: 1px solid var(--line); border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); }
+  .perk .pp { font-weight: 600; font-size: 17px; }
+  .perk .pd { font-size: 13.5px; color: var(--ink-2); flex: 1; }
+  .perk .code { font-family: var(--mono); font-size: 13px; color: var(--ink); border: 1px dashed #3a3a40; padding: 6px 10px; border-radius: 4px; align-self: flex-start; }
+  .perk a.go { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--hot); margin-top: 6px; }
+  .disclose { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-top: 18px; }
+  @media (max-width: 1100px) { .perks { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 680px) { .perks { grid-template-columns: 1fr; } }
 
-  /* =========================================================================
-     PREVIEW ADDITIONS — isolated block so the diff vs the live site is easy to scan.
-     ========================================================================= */
-
-  /* Sticky top nav: thin mono bar, frosted so glows bleed through subtly */
-  .topnav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(10, 10, 11, 0.78);
-    backdrop-filter: blur(12px) saturate(140%);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
-    border-bottom: 1px solid var(--border);
-  }
-  .topnav-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-  }
-  .topnav-brand {
-    color: var(--ink);
-    font-weight: 700;
-    margin-right: auto;
-    letter-spacing: 2px;
-  }
-  .topnav-brand .accent { color: var(--accent); }
-  .topnav-links {
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-  .topnav-links a {
-    color: var(--ink-dim);
-    transition: color 0.15s;
-  }
-  .topnav-links a:hover,
-  .topnav-links a.active { color: var(--accent); opacity: 1; }
-  .topnav-cta {
-    font-family: var(--mono);
-    font-size: 11px;
-    padding: 7px 14px;
-    background: var(--accent);
-    color: var(--ink);
-    border-radius: 3px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    white-space: nowrap;
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  .topnav-cta:hover {
-    opacity: 1;
-    color: var(--ink);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(255, 46, 99, 0.3);
-  }
-  @media (max-width: 720px) {
-    .topnav-inner { gap: 10px; padding: 10px 16px; flex-wrap: wrap; }
-    .topnav-brand { flex: 1 0 auto; font-size: 12px; letter-spacing: 1.5px; }
-    .topnav-links {
-      order: 3;
-      flex: 1 0 100%;
-      gap: 14px;
-      justify-content: space-between;
-      font-size: 10px;
-      letter-spacing: 1px;
-      padding-top: 4px;
-      border-top: 1px solid var(--border);
-    }
-    .topnav-links a { white-space: nowrap; }
-    .topnav-cta { font-size: 10px; padding: 6px 10px; }
-  }
-  @media (max-width: 380px) {
-    .topnav-links { font-size: 9px; gap: 10px; letter-spacing: 0.5px; }
-  }
-
-  /* Hero primary CTA */
-  .hero-cta-row {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    flex-wrap: wrap;
-    margin-top: 20px;
-    margin-bottom: 24px;
-  }
-  .btn-primary {
-    font-family: var(--mono);
-    font-size: 13px;
-    padding: 14px 28px;
-    background: var(--accent);
-    color: var(--ink);
-    border-radius: 4px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    transition: transform 0.15s, box-shadow 0.15s;
-    display: inline-block;
-  }
-  .btn-primary:hover {
-    opacity: 1;
-    color: var(--ink);
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(255, 46, 99, 0.4);
-  }
-
-  /* Partners block: kicker label + chip row instead of mixed pill treatment */
-  .partners-block { margin-top: 8px; }
-  .partners-kicker {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--ink-dim);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    display: block;
-  }
-  .partners-kicker .accent { color: var(--accent-2); }
-
-  /* Pull-quote treatment for the burn line */
-  .burn-quote {
-    max-width: 880px;
-    margin: 28px 0 24px;
-    padding: 20px 24px;
-    border-left: 3px solid var(--accent);
-    background: linear-gradient(90deg, rgba(255, 46, 99, 0.06), transparent 60%);
-    font-family: var(--sans);
-    font-size: clamp(18px, 2.4vw, 24px);
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--ink);
-    letter-spacing: -0.3px;
-  }
-  .burn-quote .ink-dim { color: var(--ink-dim); font-weight: 400; }
-
-  /* Bumped section-title size so H2s outrank stat numbers in hierarchy */
-  .section-title { font-size: clamp(28px, 4vw, 38px); }
-
-  /* Section rhythm: alternate tonal shift so the page has tempo */
-  section.alt-bg {
-    background: linear-gradient(180deg, rgba(19, 19, 26, 0.4), rgba(19, 19, 26, 0));
-  }
-
-  /* Subsection eyebrow inside a section (e.g., "Recent Shorts" / "Original Work — Wrath") */
-  .subsection-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink-dim);
-    margin: 0 0 12px;
-  }
-  .video-grid + .subsection-label {
-    margin-top: 36px;
-  }
-  /* Anchor wrapping a feat-thumb (e.g., the Frontispiece tile that opens an external page).
-     Ensures the link doesn't inherit default underline/color and lets the inner thumb's hover state win. */
-  .feat-thumb-link {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-  }
-
-  /* Click-to-load Featured Work thumbs */
-  .feat-thumb {
-    position: relative;
-    aspect-ratio: 16/9;
-    border-radius: 6px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: #000 center/cover no-repeat;
-    cursor: pointer;
-    display: block;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-  .feat-thumb:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-    opacity: 1;
-  }
-  .feat-thumb::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%);
-    pointer-events: none;
-    transition: background 0.2s;
-  }
-  .feat-thumb:hover::after {
-    background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.15) 100%);
-  }
-  .feat-thumb:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  /* Video modal: dim the page, float a 16:9 frame that fills most of the viewport */
-  .video-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    background: rgba(0, 0, 0, 0.82);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 48px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-  }
-  .video-modal.open { opacity: 1; pointer-events: auto; }
-  .video-modal-frame {
-    position: relative;
-    width: 100%;
-    max-width: min(1280px, 92vw);
-    aspect-ratio: 16 / 9;
-    max-height: calc(100vh - 96px);
-    background: #000;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-    overflow: hidden;
-    transform: scale(0.97);
-    transition: transform 0.2s ease;
-  }
-  .video-modal.open .video-modal-frame { transform: scale(1); }
-  .video-modal-frame iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-  .video-modal-close {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 2px solid rgba(255, 255, 255, 0.35);
-    color: #fff;
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-    transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
-    z-index: 10;
-  }
-  .video-modal-close:hover,
-  .video-modal-close:focus-visible {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-    transform: scale(1.08);
-    outline: none;
-  }
-  @media (max-width: 700px) {
-    /* Phone: go edge-to-edge. Frame fills the viewport width; video sits
-       as a letterboxed 16:9 band in the middle with black above and below.
-       User can tap YouTube's fullscreen button to flip into native landscape. */
-    .video-modal { padding: 0; background: #000; }
-    .video-modal-frame {
-      width: 100vw;
-      max-width: 100vw;
-      height: 100vh;
-      max-height: 100vh;
-      aspect-ratio: auto;
-      border: 0;
-      border-radius: 0;
-      box-shadow: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #000;
-    }
-    .video-modal-frame iframe {
-      position: static;
-      width: 100vw;
-      height: calc(100vw * 9 / 16);
-      max-height: 100vh;
-    }
-    .video-modal-close {
-      top: 16px;
-      right: 16px;
-      width: 48px;
-      height: 48px;
-      font-size: 22px;
-      background: rgba(0, 0, 0, 0.8);
-      border-width: 2px;
-    }
-  }
-
-  /* Back-to-top floating button: fades in after scrolling past the hero */
-  .back-to-top {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 90;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgba(19, 19, 26, 0.85);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--border);
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--mono);
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s, transform 0.15s, border-color 0.15s, color 0.15s;
-    padding: 0;
-  }
-  .back-to-top.visible {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .back-to-top:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-2px);
-    opacity: 1;
-  }
-  @media (max-width: 600px) {
-    .back-to-top { bottom: 16px; right: 16px; width: 40px; height: 40px; font-size: 18px; }
-  }
+  /* reveal */
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
 
-<!-- Static colored-glow layer: pinned to viewport -->
-<div class="bg-layer" aria-hidden="true"></div>
-<!-- Fixed grain overlay: film-grain texture pinned to the viewport -->
-<div class="grain-overlay" aria-hidden="true"></div>
-
-<!-- STICKY TOP NAV — scrollspy wired in JS at bottom -->
-<nav class="topnav" aria-label="Primary">
-  <div class="topnav-inner">
-    <a href="#top" class="topnav-brand">schm<span class="accent">e</span>de_ai</a>
-    <div class="topnav-links">
-      <a href="#reel">Reel</a>
-      <a href="#work">Work</a>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="avatar.png" alt="">schmede_ai</a>
+    <div class="nav-links">
+      <a href="#wrath">Wrath</a>
+      <a href="#malfoid">Malfoid</a>
       <a href="#workflows">Workflows</a>
+      <a href="#models">Models</a>
+      <a href="#writing">Writing</a>
       <a href="#awards">Awards</a>
-      <a href="#civitai">Models</a>
-      <a href="#articles">Writing</a>
     </div>
-    <a href="#contact" class="topnav-cta">Contact</a>
+    <div class="nav-right">
+      <div class="nav-social">
+        <a href="https://www.youtube.com/@schmede_AI" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube" data-icon="youtube"></a>
+        <a href="https://x.com/schmede_AI" target="_blank" rel="noopener" aria-label="X" title="X" data-icon="x"></a>
+        <a href="https://www.instagram.com/schmede_ai/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" data-icon="instagram"></a>
+        <a href="https://www.tiktok.com/@schmede_ai" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok" data-icon="tiktok"></a>
+        <a href="https://civitai.com/user/schmede" target="_blank" rel="noopener" aria-label="Civitai" title="Civitai" data-icon="civitai"></a>
+      </div>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </div>
   </div>
 </nav>
 
 <!-- HERO -->
 <header class="hero" id="top">
-  <div class="container">
-    <div class="hero-top">
-      <img src="avatar.png" alt="schmede avatar" class="avatar" onerror="this.style.display='none'">
-      <div>
-        <div class="tag">@schmede_ai // AI FILMMAKER · GEN ARTIST</div>
-        <h1>schm<span class="glitch">e</span>de</h1>
-      </div>
+  <div class="wall" aria-hidden="true" id="wall"></div>
+  <div class="wrap">
+    <div class="kicker"><span class="dot"></span>@schmede_ai // AI filmmaker · gen artist</div>
+    <div class="name-row">
+      <img class="name-mark" src="schmede_ai_mark_outline.png" alt="" onerror="this.remove()">
+      <h1 class="name">schm<em>e</em>de<span class="ai">_ai</span></h1>
     </div>
-    <p class="lede">I make unregistered axolotls and anti-HOA propaganda.</p>
-    <div class="origin-row">
-      <p class="origin">All I wanted to do was make funny axolotl pictures. They wouldn't let me. So I learned how to train my own models.</p>
-      <div class="axo-carousel" id="axo-carousel">
-        <a class="axo-slot" id="axo-slot" href="https://civitai.com/models/666780" target="_blank" rel="noopener" aria-label="AxoModel Flux on Civitai">
-          <video id="axo-video-a" autoplay loop muted playsinline preload="auto"></video>
-          <video id="axo-video-b" autoplay loop muted playsinline preload="auto"></video>
-        </a>
-        <div class="axo-name" id="axo-name">&nbsp;</div>
-        <div class="axo-dots" id="axo-dots"></div>
-      </div>
-    </div>
-    <div class="hero-craft">
-      <p class="craft-line">LoRA training, ComfyUI workflows, inpainting. My best work is under NDA.</p>
-      <p class="craft-line dim">Everything shown here was done solo.</p>
-    </div>
-
-    <p class="burn-quote">
-      I deliver the consistency and precision <span class="ink-dim">your overpaid prompt-typer can't.</span>
-    </p>
-
-    <div class="hero-cta-row">
-      <a class="btn-primary" href="#contact">Contact</a>
-    </div>
-
-    <div class="partners-block">
-      <span class="partners-kicker"><span class="accent">//</span> Creative partner with</span>
-      <div class="partners">
-        <a class="partner-badge" href="https://www.vidu.com/" target="_blank" rel="noopener">Vidu</a>
-        <a class="partner-badge" href="https://veespark.com/" target="_blank" rel="noopener">Veespark</a>
-        <a class="partner-badge" href="https://www.floyo.ai/" target="_blank" rel="noopener">Floyo</a>
-        <a class="partner-badge" href="https://pollo.ai/" target="_blank" rel="noopener">Pollo</a>
-        <a class="partner-badge" href="https://slop.club/" target="_blank" rel="noopener">Slop.Club</a>
-        <a class="partner-badge" href="https://elevenlabs.io/" target="_blank" rel="noopener">ElevenLabs</a>
-        <a class="partner-badge" href="https://dreamina.capcut.com/" target="_blank" rel="noopener">Dreamina</a>
+    <div class="hero-grid">
+      <p class="lede">I make unregistered axolotls and anti-HOA propaganda.</p>
+      <div class="hero-side">
+        <p>LoRA training, ComfyUI workflows, inpainting. My best work is under NDA.<br>Everything shown here was done solo.</p>
+        <p class="burn">I deliver the consistency and precision <span>your overpaid prompt-typer can't.</span></p>
+        <div class="cta-row">
+          <a class="btn fill" href="#wrath">See the work</a>
+          <a class="btn" href="#contact">Contact</a>
+        </div>
       </div>
     </div>
   </div>
 </header>
 
-<!-- REEL -->
-<section id="reel">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">00 //</span>
-      <div>
-        <div class="section-title">Reel</div>
-        <div class="section-desc">Sixty seconds. Receipts over rhetoric.</div>
+<!-- STATS -->
+<section class="stats" id="reach">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat rv">
+        <div class="stat-num"><span data-stat="followersTotal">61K</span><sup>+</sup></div>
+        <div class="stat-label">Followers</div>
+        <div class="stat-sub">across seven platforms</div>
+      </div>
+      <div class="stat rv">
+        <div class="stat-num"><span data-stat="impressionsTotal">62M</span></div>
+        <div class="stat-label">Impressions</div>
+        <div class="stat-sub">YouTube, X and Civitai</div>
+      </div>
+      <div class="stat rv">
+        <div class="stat-num"><span data-stat="viewsTotal">10.4M</span></div>
+        <div class="stat-label">Views &amp; plays</div>
+        <div class="stat-sub">YouTube, Instagram, TikTok and Suno</div>
+      </div>
+      <div class="stat rv">
+        <div class="stat-num"><span data-stat="awards">7</span>&times;</div>
+        <div class="stat-label">AI film award winner</div>
+        <div class="stat-sub">Vidu, Civitai, Project Odyssey, Arca Gidan</div>
       </div>
     </div>
-
-    <!-- Single hero thumbnail: click opens the modal with the reel. -->
-    <div class="video-grid">
-      <div class="feat-thumb" data-yt="U0NWjss8gho" style="background-image:url('site_thumbnail.png')" role="button" tabindex="0" aria-label="Play 2026 showreel"></div>
+    <div class="platforms" id="platforms"></div>
+    <div class="asof" id="asof"></div>
+    <div class="partners">
+      <span class="lbl">// Creative partner with</span>
+      <a href="https://www.vidu.com/" target="_blank" rel="noopener">Vidu</a>
+      <a href="https://openart.ai/" target="_blank" rel="noopener">OpenArt</a>
+      <a href="https://elevenlabs.io/" target="_blank" rel="noopener">ElevenLabs</a>
+      <a href="https://dreamina.capcut.com/" target="_blank" rel="noopener">Dreamina</a>
+      <a href="https://veespark.com/" target="_blank" rel="noopener">Veespark</a>
+      <a href="https://www.floyo.ai/" target="_blank" rel="noopener">Floyo</a>
+      <a href="https://pollo.ai/" target="_blank" rel="noopener">Pollo</a>
+      <a href="https://slop.club/" target="_blank" rel="noopener">Slop.Club</a>
     </div>
-
   </div>
 </section>
 
-<!-- FEATURED WORK -->
-<section id="work">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">01 //</span>
-      <div>
-        <div class="section-title">Featured Work</div>
+<!-- WRATH -->
+<section class="wrath" id="wrath">
+  <div class="wrap">
+    <div class="wrath-head rv">
+      <div class="sec-tag">01 // Original IP</div>
+      <h2 class="wrath-title">WRATH</h2>
+      <div class="wrath-tagline">The Old Testament Returns.</div>
+      <div class="rule"></div>
+      <p class="wrath-desc">A grimdark anthology. Contemporary America in early collapse. What scripture recorded walks the Earth again.</p>
+      <div class="wrath-facts">
+        <span><b>26</b> published pieces</span>
+        <span>Ecclesiastical <b>Latin</b></span>
+        <span>Volume I · <b>Wrath</b></span>
       </div>
     </div>
 
-    <!-- Original Work — Wrath: trailer, ep 01, frontispiece. 3-up to match Recent Shorts spacing. -->
-    <div class="subsection-label">Original Work — Wrath</div>
-    <div class="video-grid">
-      <div>
-        <div class="feat-thumb" data-yt="RcJJOw__tIc" style="background-image:url('wrath_trailer_thumb.jpg')" role="button" tabindex="0" aria-label="Play Wrath trailer"></div>
-        <div class="video-label">Wrath // Trailer</div>
+    <div class="wrath-feature">
+      <div class="tile feature-tile rv" data-yt="6pTjAOCgfIM" tabindex="0" role="button" aria-label="Play Adventus · The Coming">
+        <div class="frame"><img src="img/yt/6pTjAOCgfIM.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">2:56</span></div>
+        <div class="cap"><div><div class="t-latin">Adventus</div><div class="t-en">The Coming</div></div></div>
       </div>
-      <div>
-        <div class="feat-thumb" data-yt="wffear3y12k" style="background-image:url('wrath_iustitia_ep01_thumb.jpg')" role="button" tabindex="0" aria-label="Play Wrath, Episode 1: Iustitia"></div>
-        <div class="video-label">Wrath // I &middot; Iustitia &middot; Justice</div>
-      </div>
-      <div>
-        <a class="feat-thumb-link" href="docs/pitch_docs/web/" rel="noopener" aria-label="Open the Wrath Frontispiece">
-          <div class="feat-thumb" style="background-image:url('wrath_frontispiece_thumb.png');background-size:cover;background-position:center;"></div>
-        </a>
-        <div class="video-label">Wrath // Frontispiece</div>
+      <div class="side">
+        <div class="tile rv" data-yt="8vjRQItfvu8" tabindex="0" role="button" aria-label="Play Non Valuerunt · They Did Not Prevail">
+          <div class="frame"><img src="img/yt/8vjRQItfvu8.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">1:48</span></div>
+          <div class="cap"><div><div class="t-latin">Non Valuerunt</div><div class="t-en">They Did Not Prevail</div></div><div class="t-meta">Trailer · 29.7K views</div></div>
+        </div>
+        <div class="tile rv" data-yt="_A-3nQtSE6w" tabindex="0" role="button" aria-label="Play Humilitas et Severitas · Humility and Severity">
+          <div class="frame"><img src="img/yt/_A-3nQtSE6w.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">2:28</span></div>
+          <div class="cap"><div><div class="t-latin">Humilitas et Severitas</div><div class="t-en">Humility and Severity</div></div><div class="t-meta">Newest</div></div>
+        </div>
       </div>
     </div>
 
-    <!-- Recent Shorts: existing 3 short-film tiles -->
-    <div class="subsection-label">Recent Shorts</div>
-    <div class="video-grid">
-      <div class="feat-thumb" data-yt="iTmcAVKpfUU" style="background-image:url('https://img.youtube.com/vi/iTmcAVKpfUU/maxresdefault.jpg')" role="button" tabindex="0" aria-label="Play Wrath: Vindicta · Vengeance"></div>
-      <div class="feat-thumb" data-yt="oY-X9vwLRtY" style="background-image:url('https://img.youtube.com/vi/oY-X9vwLRtY/maxresdefault.jpg')" role="button" tabindex="0" aria-label="Play Featured Work 02"></div>
-      <div class="feat-thumb" data-yt="_6YD1V-w9Fc" style="background-image:url('https://img.youtube.com/vi/_6YD1V-w9Fc/maxresdefault.jpg')" role="button" tabindex="0" aria-label="Play Featured Work 03"></div>
+    <div class="wrath-row">
+      <div class="tile rv" data-yt="FzDZ6OoM4pI" tabindex="0" role="button" aria-label="Play Vindicta et Patientia · Vengeance and Patience">
+        <div class="frame"><img src="img/yt/FzDZ6OoM4pI.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">1:13</span></div>
+        <div class="cap"><div><div class="t-latin">Vindicta et Patientia</div><div class="t-en">Vengeance and Patience</div></div></div>
+      </div>
+      <div class="tile rv" data-yt="y_Zqh2yORJg" tabindex="0" role="button" aria-label="Play Servietis · You Shall Serve">
+        <div class="frame"><img src="img/yt/y_Zqh2yORJg.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">1:31</span></div>
+        <div class="cap"><div><div class="t-latin">Servietis</div><div class="t-en">You Shall Serve</div></div></div>
+      </div>
+      <div class="tile rv" data-yt="iTmcAVKpfUU" tabindex="0" role="button" aria-label="Play Vindicta · Vengeance">
+        <div class="frame"><img src="img/yt/iTmcAVKpfUU.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">2:34</span></div>
+        <div class="cap"><div><div class="t-latin">Vindicta</div><div class="t-en">Vengeance</div></div></div>
+      </div>
+      <div class="tile rv" data-yt="wffear3y12k" tabindex="0" role="button" aria-label="Play Iustitia · Justice">
+        <div class="frame"><img src="img/yt/wffear3y12k.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">1:47</span></div>
+        <div class="cap"><div><div class="t-latin">Iustitia</div><div class="t-en">Justice</div></div></div>
+      </div>
     </div>
 
+    <div class="wrath-links rv">
+      <a href="https://www.youtube.com/playlist?list=PLGw8klyRd6P3VMEStQRNPgT4hy4j6LHgm" target="_blank" rel="noopener">Watch the series</a>
+      <a href="https://schmede-ai.github.io/docs/pitch_docs/web/" target="_blank" rel="noopener">The Frontispiece</a>
+      <a href="https://schmede-ai.github.io/wrath-companion/" target="_blank" rel="noopener">The Companion</a>
+    </div>
+  </div>
+</section>
+
+<!-- MALFOID -->
+<section class="malfoid" id="malfoid">
+  <div class="wrap">
+    <div class="m-head">
+      <div class="rv">
+        <div class="sec-tag">02 // Fan series</div>
+        <h2 class="m-title">Malfoid</h2>
+        <p class="m-sub">A Harry Potter fan series.</p>
+      </div>
+      <ul class="m-craft rv">
+        <li><span>Continuity</span>The same characters, held on-model across a multi-part story.</li>
+        <li><span>Formats</span>The main story, plus anime adaptations of it.</li>
+        <li><span>Languages</span>Subtitled in 12 languages.</li>
+        <li><span>Live</span>Made on stream, in front of the audience.</li>
+      </ul>
+    </div>
+
+    <div class="m-grid">
+      <div class="tile rv" data-yt="tWU5cDXVWl8" tabindex="0" role="button" aria-label="Play Malfoid · All I Can See">
+        <div class="frame"><img src="img/yt/tWU5cDXVWl8.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">0:34</span></div>
+        <div class="cap"><div class="m-name">All I Can See<br><small class="mono" style="font-size:11px;color:var(--m-dim)">Anime ending</small></div><div class="m-views"><span data-stat="malfoid1">846K</span> <small>views</small></div></div>
+      </div>
+      <div class="tile rv" data-yt="6tCVsS8X6mU" tabindex="0" role="button" aria-label="Play Malfoid · The Only Explanation">
+        <div class="frame"><img src="img/yt/6tCVsS8X6mU.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">5:12</span></div>
+        <div class="cap"><div class="m-name">The Only Explanation<br><small class="mono" style="font-size:11px;color:var(--m-dim)">Full short film</small></div><div class="m-views"><span data-stat="malfoid2">631K</span> <small>views</small></div></div>
+      </div>
+      <div class="tile rv" data-yt="Iy6pRj9N2A8" tabindex="0" role="button" aria-label="Play Malfoid · Draconia Malfoy">
+        <div class="frame"><img src="img/yt/Iy6pRj9N2A8.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">7:30</span></div>
+        <div class="cap"><div class="m-name">Draconia Malfoy<br><small class="mono" style="font-size:11px;color:var(--m-dim)">Anime short film</small></div><div class="m-views"><span data-stat="malfoid3">478K</span> <small>views</small></div></div>
+      </div>
+    </div>
+
+    <div class="m-links rv">
+      <a href="https://www.youtube.com/playlist?list=PLH3pYi9dZmQk" target="_blank" rel="noopener">The main story, in order</a>
+      <a href="https://civitai.com/articles/39092" target="_blank" rel="noopener">How I direct the acting</a>
+      <a href="https://www.youtube.com/playlist?list=PLRwwb4w_5Bpc" target="_blank" rel="noopener">Watch me make it live</a>
+    </div>
+  </div>
+</section>
+
+<!-- MORE WORK -->
+<section class="sec" id="more">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><div class="sec-tag">03 // More work</div><h2 class="sec-title">Also made</h2></div>
+    </div>
+    <div class="more-grid">
+      <div class="tile rv" data-yt="yNrgQWoX7l4" tabindex="0" role="button" aria-label="Play This is America">
+        <div class="frame"><img src="img/yt/yNrgQWoX7l4.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">0:37</span></div>
+        <div class="cap"><div class="t-name">This is America</div><div class="t-meta">9.1K views</div></div>
+      </div>
+      <div class="tile rv" data-yt="6kUyIN648ow" tabindex="0" role="button" aria-label="Play Tomie's Shadow">
+        <div class="frame"><img src="img/yt/6kUyIN648ow.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">1:05</span></div>
+        <div class="cap"><div class="t-name">Tomie's Shadow · 富江の影<br><small class="mono" style="font-size:11px;color:var(--ink-3)">Music video</small></div><div class="t-meta">4.5K views</div></div>
+      </div>
+      <div class="tile rv" data-yt="xqYPuFM5ZQk" tabindex="0" role="button" aria-label="Play Redwall, Outnumbered">
+        <div class="frame"><img src="img/yt/xqYPuFM5ZQk.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">0:15</span></div>
+        <div class="cap"><div class="t-name">Redwall · Outnumbered</div><div class="t-meta">4K views</div></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- WORKFLOWS -->
-<section id="workflows" class="alt-bg">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">02 //</span>
-      <div>
-        <div class="section-title">Workflows</div>
-        <div class="section-desc">Sometimes, just typing prompts doesn't cut it.</div>
+<section class="sec alt" id="workflows">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><div class="sec-tag">04 // Workflows</div><h2 class="sec-title">Workflows</h2></div>
+      <p class="sec-desc rv">Sometimes, just typing prompts doesn't cut it.</p>
+    </div>
+
+    <div class="wf-feature rv">
+      <div class="wf-media" data-full="workflow-4.mp4" role="button" tabindex="0" aria-label="Enlarge the harness timelapse">
+        <img class="poster" src="workflow-4.png" alt="">
+        <video id="wf-hero" data-src="workflow-4.mp4" muted loop playsinline preload="none"></video>
+      </div>
+      <div class="wf-body">
+        <span class="badge">New</span>
+        <div class="wf-tag">custom agent harness</div>
+        <div class="wf-cap">A production harness I built on Claude. Parallel agent sessions generate, review and file every asset into one project vault while I direct.</div>
+        <div class="wf-note">About 16 minutes of real work at 60x speed, recorded on two livestreams.</div>
       </div>
     </div>
 
-    <div class="workflow-grid">
-      <div class="workflow-card">
-        <div class="workflow-thumb" style="background-image:url('workflow-1.png')">
-          <video class="workflow-video" data-src="workflow-1.mp4" muted loop playsinline preload="none"></video>
+    <div class="wf-grid">
+      <div class="wf-card rv">
+        <div class="wf-media" style="background-image:url('workflow-1.png')" data-full="workflow-1.mp4" role="button" tabindex="0" aria-label="Enlarge body-part detection">
+          <video data-src="workflow-1.mp4" muted loop playsinline preload="none"></video>
         </div>
-        <div class="workflow-body">
-          <div class="workflow-tag">body-part detection</div>
-          <div class="workflow-caption">Detects every body part in the frame, masks them separately, and runs a targeted detail pass on each one.</div>
-        </div>
+        <div class="wf-body"><div class="wf-tag">body-part detection</div><div class="wf-cap">Detects every body part in the frame, masks them separately, and runs a targeted detail pass on each one.</div></div>
       </div>
-      <div class="workflow-card">
-        <div class="workflow-thumb" style="background-image:url('workflow-2.png')">
-          <video class="workflow-video" data-src="workflow-2.mp4" muted loop playsinline preload="none"></video>
+      <div class="wf-card rv">
+        <div class="wf-media" style="background-image:url('workflow-2.png')" data-full="workflow-2.mp4" role="button" tabindex="0" aria-label="Enlarge audio plus image to video">
+          <video data-src="workflow-2.mp4" muted loop playsinline preload="none"></video>
         </div>
-        <div class="workflow-body">
-          <div class="workflow-tag">audio + image &rarr; video</div>
-          <div class="workflow-caption">Driving lip-sync and performance from a still frame plus a recorded audio track.</div>
-        </div>
+        <div class="wf-body"><div class="wf-tag">audio + image &rarr; video</div><div class="wf-cap">Driving lip-sync and performance from a still frame plus a recorded audio track.</div></div>
       </div>
-      <div class="workflow-card">
-        <div class="workflow-thumb" style="background-image:url('workflow-3.png')">
-          <video class="workflow-video" data-src="workflow-3.mp4" muted loop playsinline preload="none"></video>
+      <div class="wf-card rv">
+        <div class="wf-media" style="background-image:url('workflow-3.png')" data-full="workflow-3.mp4" role="button" tabindex="0" aria-label="Enlarge pose and face retargeting">
+          <video data-src="workflow-3.mp4" muted loop playsinline preload="none"></video>
         </div>
-        <div class="workflow-body">
-          <div class="workflow-tag">pose + face retargeting</div>
-          <div class="workflow-caption">Animating a character reference sheet to match a driving video&rsquo;s body pose and facial performance.</div>
-        </div>
+        <div class="wf-body"><div class="wf-tag">pose + face retargeting</div><div class="wf-cap">Animating a character reference sheet to match a driving video&rsquo;s body pose and facial performance.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELS -->
+<section class="sec" id="models">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><div class="sec-tag">05 // Models</div><h2 class="sec-title">Models</h2></div>
+    </div>
+
+    <div class="origin rv">
+      <div class="axo">
+        <a class="axo-slot" id="axo-slot" href="https://civitai.com/models/666780" target="_blank" rel="noopener" aria-label="AxoModel on Civitai">
+          <video muted playsinline preload="auto"></video>
+          <video muted playsinline preload="auto"></video>
+        </a>
+        <div class="axo-name" id="axo-name">AxoModel</div>
+      </div>
+      <div class="origin-text">
+        <p>All I wanted to do was make funny axolotl pictures. They wouldn't let me. So I learned how to train my own models.</p>
       </div>
     </div>
 
+    <div class="civ-stats rv">
+      <div><b data-stat="civFollowers">14.8K</b><span>Followers</span></div>
+      <div><b data-stat="civReactions">861K</b><span>Reactions</span></div>
+      <div><b data-stat="civGenerations">352K</b><span>Generations</span></div>
+      <div><b data-stat="civDownloads">54.4K</b><span>Downloads</span></div>
+      <div><b data-stat="civModels">104</b><span>Models</span></div>
+      <div><b data-stat="civRank">#41</b><span>Guide writers</span></div>
+    </div>
+
+    <div class="models" id="models-grid"></div>
+    <a class="more-link" href="https://civitai.com/user/schmede/models" target="_blank" rel="noopener">All 104 models on Civitai &rarr;</a>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section class="sec alt" id="writing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><div class="sec-tag">06 // Writing</div><h2 class="sec-title">Writing</h2></div>
+      <p class="sec-desc rv">Tutorials, workflow breakdowns, and process writeups on Civitai. <strong><span data-stat="artCount">42</span> articles, <span data-stat="artViews">35.5K</span> views.</strong></p>
+    </div>
+    <div class="articles" id="articles"></div>
+    <a class="more-link" href="https://civitai.com/user/schmede/articles" target="_blank" rel="noopener">All articles on Civitai &rarr;</a>
   </div>
 </section>
 
 <!-- AWARDS -->
-<section id="awards">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">03 //</span>
-      <div>
-        <div class="section-title">Awards & Recognition</div>
-        <div class="section-desc">Contest wins, festival recognition, and featured work.</div>
-      </div>
+<section class="sec" id="awards">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><div class="sec-tag">07 // Recognition</div><h2 class="sec-title">Awards</h2></div>
+      <p class="sec-desc rv">Contest wins, festival recognition, and featured work.</p>
     </div>
+    <div class="awards" id="awards-grid"></div>
 
-    <div class="awards-grid">
-      <!-- Vidu #Duscar -->
-      <div class="award-card">
-        <div class="award-thumb" data-yt="NwMVHjgSSSE" role="button" tabindex="0" aria-label="Play: Vidu Duscar entry" style="background-image:url('https://img.youtube.com/vi/NwMVHjgSSSE/hqdefault.jpg')">
-          <span class="award-medal">&#127910;</span>
-        </div>
-        <div class="award-body">
-          <div class="award-event">#Duscar</div>
-          <div class="award-title">Best Camera</div>
-          <div class="award-prize">Awarded for cinematography on Defend Us.</div>
-          <div class="award-links">
-            <a href="https://youtu.be/NwMVHjgSSSE" target="_blank" rel="noopener">Watch</a>
-            <a href="https://www.vidu.com/activity/3211070920503186" target="_blank" rel="noopener">Vidu post</a>
-          </div>
-        </div>
+    <div class="seen-h rv">// As seen on: guest appearances and interviews</div>
+    <div class="seen">
+      <div class="tile rv" data-yt="VoutM0tpkhs" tabindex="0" role="button" aria-label="Play Making Malfoid with Schmede AI on Valliant Renegade">
+        <div class="frame"><img src="img/yt/VoutM0tpkhs.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">32:01</span></div>
+        <div class="cap"><div class="t-name" style="font-family:var(--serif);font-size:20px">Valliant Renegade // Making Malfoid</div><div class="t-meta mono" style="font-size:11px;color:var(--ink-3);white-space:nowrap">18.6K views</div></div>
       </div>
-
-      <!-- Arca Gidan II -->
-      <div class="award-card">
-        <div class="award-thumb" data-yt="8HmmqGNrPr4" role="button" tabindex="0" aria-label="Play: Arca Gidan II entry" style="background-image:url('https://img.youtube.com/vi/8HmmqGNrPr4/hqdefault.jpg')">
-          <span class="award-medal">&#129353;</span>
-        </div>
-        <div class="award-body">
-          <div class="award-event">Arca Gidan II</div>
-          <div class="award-title">3rd Place // Ridge Winner</div>
-          <div class="award-prize">Top of the Ridge category.</div>
-          <div class="award-links">
-            <a href="https://youtu.be/8HmmqGNrPr4" target="_blank" rel="noopener">Watch</a>
-            <a href="https://arcagidan.com/winners" target="_blank" rel="noopener">Winners page</a>
-          </div>
-        </div>
+      <div class="tile rv" data-yt="CljzZTiem8A" tabindex="0" role="button" aria-label="Play Civitai stream interview">
+        <div class="frame"><img src="img/yt/CljzZTiem8A.jpg" alt="" loading="lazy"><div class="play"><i></i></div></div>
+        <div class="cap"><div class="t-name" style="font-family:var(--serif);font-size:20px">Civitai Stream // Interview</div></div>
       </div>
-
-      <!-- Chroma Awards -->
-      <div class="award-card">
-        <div class="award-thumb" data-yt="4f4fP7pB2QI" role="button" tabindex="0" aria-label="Play: Chroma Awards entry" style="background-image:url('https://img.youtube.com/vi/4f4fP7pB2QI/hqdefault.jpg')">
-          <span class="award-medal">&#11088;</span>
-        </div>
-        <div class="award-body">
-          <div class="award-event">The Chroma Awards</div>
-          <div class="award-title">Honorable Mention // Music Video / Pop</div>
-          <div class="award-prize">Recognized in the Music Video / Pop category.</div>
-          <div class="award-links">
-            <a href="https://youtu.be/4f4fP7pB2QI" target="_blank" rel="noopener">Watch</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Vidu Q2 On Stage -->
-      <div class="award-card">
-        <div class="award-thumb" data-yt="lyczP_FJ7m0" role="button" tabindex="0" aria-label="Play: Vidu Q2 On Stage entry" style="background-image:url('https://img.youtube.com/vi/lyczP_FJ7m0/hqdefault.jpg')">
-          <span class="award-medal">&#127910;</span>
-        </div>
-        <div class="award-body">
-          <div class="award-event">#ViduQ2OnStage</div>
-          <div class="award-title">Best in Camera Flow</div>
-          <div class="award-prize">Awarded for camera movement and cinematography.</div>
-          <div class="award-links">
-            <a href="https://youtu.be/lyczP_FJ7m0" target="_blank" rel="noopener">Watch</a>
-            <a href="https://www.vidu.com/activity?id=3031271086133097" target="_blank" rel="noopener">Vidu post</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Vidu 1st BDay -->
-      <div class="award-card">
-        <div class="award-thumb" data-yt="Pe5fDqo6b54" role="button" tabindex="0" aria-label="Play: Vidu 1st BDay entry" style="background-image:url('https://img.youtube.com/vi/Pe5fDqo6b54/hqdefault.jpg')">
-          <span class="award-medal">&#129353;</span>
-        </div>
-        <div class="award-body">
-          <div class="award-event">#Vidu1stBDay</div>
-          <div class="award-title">3rd Place</div>
-          <div class="award-prize">Podium finish at Vidu's 1st Birthday contest.</div>
-          <div class="award-links">
-            <a href="https://youtu.be/Pe5fDqo6b54" target="_blank" rel="noopener">Watch</a>
-            <a href="https://www.vidu.com/activity?id=2915306453786642" target="_blank" rel="noopener">Vidu post</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Vidu Q1 R2V -->
-      <div class="award-card">
-        <div class="award-thumb" data-yt="OSM-IelZYhI" role="button" tabindex="0" aria-label="Play: Vidu Q1 R2V entry" style="background-image:url('https://img.youtube.com/vi/OSM-IelZYhI/hqdefault.jpg')">
-          <span class="award-medal">&#129352;</span>
-        </div>
-        <div class="award-body">
-          <div class="award-event">#ViduQ1R2V</div>
-          <div class="award-title">2nd Place</div>
-          <div class="award-prize">Runner-up in the Q1 R2V contest.</div>
-          <div class="award-links">
-            <a href="https://youtu.be/OSM-IelZYhI" target="_blank" rel="noopener">Watch</a>
-            <a href="https://www.vidu.com/activity?id=2883970269875621" target="_blank" rel="noopener">Vidu post</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Vidu x Civitai Q1ntessential -->
-      <div class="award-card">
-        <div class="award-thumb" data-yt="ogyKlYApenc" role="button" tabindex="0" aria-label="Play: Vidu x Civitai Q1ntessential entry" style="background-image:url('https://img.youtube.com/vi/ogyKlYApenc/hqdefault.jpg')">
-          <span class="award-medal">&#129351;</span>
-        </div>
-        <div class="award-body">
-          <div class="award-event">Vidu x Civitai Q1ntessential</div>
-          <div class="award-title">1st Place // 60-Second+ Film</div>
-          <div class="award-prize">Top prize in the long-form AI short film category.</div>
-          <div class="award-links">
-            <a href="https://youtu.be/ogyKlYApenc" target="_blank" rel="noopener">Watch</a>
-            <a href="https://civitai.com/articles/16349" target="_blank" rel="noopener">Article</a>
-            <a href="https://civitai.com/images/79239515" target="_blank" rel="noopener">Entry</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project Odyssey S2 // Civitai Title Sponsor -->
-      <div class="award-card">
-        <div class="award-thumb" data-yt="YMS30o2RIsY" role="button" tabindex="0" aria-label="Play: Project Odyssey S2 Civitai Title Sponsor entry" style="background-image:url('https://img.youtube.com/vi/YMS30o2RIsY/hqdefault.jpg')">
-          <span class="award-medal">&#129352;</span>
-        </div>
-        <div class="award-body">
-          <div class="award-event">Project Odyssey // Season 2</div>
-          <div class="award-title">2nd Place // Civitai Title Sponsor Track</div>
-          <div class="award-prize">Podium finish in the Civitai-sponsored category.</div>
-          <div class="award-links">
-            <a href="https://youtu.be/YMS30o2RIsY" target="_blank" rel="noopener">Watch</a>
-            <a href="https://www.projectodyssey.ai/season-2-awards" target="_blank" rel="noopener">Awards page</a>
-            <a href="https://civitai.com/images/48755180" target="_blank" rel="noopener">Entry</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project Odyssey S2 // Advertising -->
-      <div class="award-card">
-        <div class="award-thumb" data-yt="x8uau8GuTHA" role="button" tabindex="0" aria-label="Play: Project Odyssey S2 Advertising entry" style="background-image:url('https://img.youtube.com/vi/x8uau8GuTHA/hqdefault.jpg')">
-          <span class="award-medal">&#11088;</span>
-        </div>
-        <div class="award-body">
-          <div class="award-event">Project Odyssey // Season 2</div>
-          <div class="award-title">Honorable Mention // Advertising</div>
-          <div class="award-prize">Recognized in the Advertising category.</div>
-          <div class="award-links">
-            <a href="https://youtu.be/x8uau8GuTHA" target="_blank" rel="noopener">Watch</a>
-            <a href="https://www.projectodyssey.ai/season-2-awards" target="_blank" rel="noopener">Awards page</a>
-          </div>
-        </div>
+      <div class="tile rv" data-yt="ZXrs8vdqeVU" tabindex="0" role="button" aria-label="Play Civitai stream interview">
+        <div class="frame"><img src="img/yt/ZXrs8vdqeVU.jpg" alt="" loading="lazy"><div class="play"><i></i></div></div>
+        <div class="cap"><div class="t-name" style="font-family:var(--serif);font-size:20px">Civitai Stream // Interview</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- AS SEEN ON -->
-<section id="featured">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">04 //</span>
-      <div>
-        <div class="section-title">As Seen On</div>
-        <div class="section-desc">Guest appearances and interviews.</div>
-      </div>
+<!-- PERKS -->
+<section class="sec alt" id="perks">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><div class="sec-tag">08 // Links</div><h2 class="sec-title">Affiliate links</h2></div>
+      <p class="sec-desc rv">The tools I actually use. Signing up through these supports me, and some come with a bonus for you.</p>
     </div>
-
-    <div class="video-grid">
-      <div>
-        <div class="feat-thumb" data-yt="CljzZTiem8A" style="background-image:url('https://img.youtube.com/vi/CljzZTiem8A/maxresdefault.jpg')" role="button" tabindex="0" aria-label="Play: Civitai Stream Interview 1"></div>
-        <div class="video-label">Civitai Stream // Interview</div>
-      </div>
-      <div>
-        <div class="feat-thumb" data-yt="ZXrs8vdqeVU" style="background-image:url('https://img.youtube.com/vi/ZXrs8vdqeVU/maxresdefault.jpg')" role="button" tabindex="0" aria-label="Play: Civitai Stream Interview 2"></div>
-        <div class="video-label">Civitai Stream // Interview</div>
-      </div>
+    <div class="perks rv">
+      <div class="perk"><div class="pp">Vidu</div><div class="pd">The AI video tool I use most.</div><a class="go" href="https://vidu.pxf.io/vDMjXW" target="_blank" rel="noopener sponsored">Try Vidu &rarr;</a></div>
+      <div class="perk"><div class="pp">OpenArt</div><div class="pd">What I'm making the Malfoid anime adaptations on.</div><a class="go" href="https://openart.ai/ai-video-generator/?utm_source=youtube&amp;utm_medium=influencer&amp;utm_campaign=infl-youtube--na-acq-web&amp;ref=victorzj" target="_blank" rel="noopener sponsored">Try OpenArt &rarr;</a></div>
+      <div class="perk"><div class="pp">Civitai</div><div class="pd">Bonus Buzz when you sign up with my link.</div><a class="go" href="https://civitai.com/?ref_code=7C5KDFQQ" target="_blank" rel="noopener sponsored">Join Civitai &rarr;</a></div>
+      <div class="perk"><div class="pp">Slop.Club</div><div class="pd">25 free pixels.</div><a class="go" href="https://slop.club/c/tmK4lN" target="_blank" rel="noopener sponsored">Claim &rarr;</a></div>
+      <div class="perk"><div class="pp">Floyo</div><div class="pd">25% off for a year. First 100 users only.</div><span class="code">SCHMEDE25</span><a class="go" href="https://www.floyo.ai/" target="_blank" rel="noopener sponsored">Claim &rarr;</a></div>
     </div>
+    <p class="disclose">My referral links (I may earn a commission or credits if you sign up through them).</p>
   </div>
 </section>
 
-<!-- CIVITAI STATS -->
-<section id="civitai" class="alt-bg">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">05 //</span>
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
       <div>
-        <div class="section-title">Models</div>
+        <div class="sec-tag" style="color:var(--hot)">Contact</div>
+        <h2>Business inquiries, collaborations, sponsorships.</h2>
+        <a class="email" id="email" href="#">loading&hellip;</a>
+      </div>
+      <div class="socials">
+        <a href="https://www.youtube.com/@schmede_AI" target="_blank" rel="noopener"><span class="ic" data-icon="youtube"></span>youtube</a>
+        <a href="https://x.com/schmede_AI" target="_blank" rel="noopener"><span class="ic" data-icon="x"></span>x</a>
+        <a href="https://www.instagram.com/schmede_ai/" target="_blank" rel="noopener"><span class="ic" data-icon="instagram"></span>instagram</a>
+        <a href="https://www.tiktok.com/@schmede_ai" target="_blank" rel="noopener"><span class="ic" data-icon="tiktok"></span>tiktok</a>
+        <a href="https://civitai.com/user/schmede" target="_blank" rel="noopener"><span class="ic" data-icon="civitai"></span>civitai</a>
+        <a href="https://soundcloud.com/schmede_ai" target="_blank" rel="noopener"><span class="ic" data-icon="soundcloud"></span>soundcloud</a>
+        <a href="https://suno.com/@schmede" target="_blank" rel="noopener"><span class="ic" data-icon="suno"></span>suno</a>
+        <a href="https://linktr.ee/schmede_ai" target="_blank" rel="noopener"><span class="ic" data-icon="linktree"></span>linktree</a>
       </div>
     </div>
-
-    <div class="stats-wrap">
-      <div class="stats-grid primary">
-        <div>
-          <div class="stat-num" id="stat-followers">—</div>
-          <div class="stat-label">Followers</div>
-        </div>
-        <div>
-          <div class="stat-num" id="stat-reactions">—</div>
-          <div class="stat-label">Reactions</div>
-        </div>
-        <div>
-          <div class="stat-num" id="stat-downloads">—</div>
-          <div class="stat-label">Downloads</div>
-        </div>
-        <div>
-          <div class="stat-num" id="stat-generations">—</div>
-          <div class="stat-label">Generations</div>
-        </div>
-      </div>
-      <div class="stats-grid secondary">
-        <div>
-          <div class="stat-num small" id="stat-models">—</div>
-          <div class="stat-label">Models</div>
-        </div>
-        <div>
-          <div class="stat-num small" id="stat-articles">—</div>
-          <div class="stat-label">Articles</div>
-        </div>
-        <div>
-          <div class="stat-num small" id="stat-article-views">—</div>
-          <div class="stat-label">Article Views</div>
-        </div>
-      </div>
-      <div class="stats-status" id="stats-status"><span class="dot"></span>Loading live data from Civitai…</div>
-      <div class="models-grid" id="models-grid"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ARTICLES -->
-<section id="articles">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">06 //</span>
-      <div>
-        <div class="section-title">Writing</div>
-        <div class="section-desc">Tutorials, workflow breakdowns, and process writeups on Civitai.</div>
-      </div>
-    </div>
-    <div class="articles-grid" id="articles-grid"></div>
-  </div>
-</section>
-
-<!-- INVITE CODES -->
-<section id="codes" class="alt-bg">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">07 //</span>
-      <div>
-        <div class="section-title">Free Credits &amp; Perks</div>
-        <div class="section-desc">Using my invite codes helps me out. You get free stuff too.</div>
-      </div>
-    </div>
-
-    <div class="codes-grid">
-      <div class="code-card">
-        <div class="code-platform">Vidu</div>
-        <div class="code-perk">120 free credits on a new account</div>
-        <span class="code-value">SCHMEDEQ3</span>
-        <a class="code-btn" href="https://www.vidu.com/login?invite_code=SCHMEDEQ3&utm_source=cpp&utm_medium=cppcode&utm_campaign=Q3" target="_blank" rel="noopener">Claim &rarr;</a>
-      </div>
-
-      <div class="code-card">
-        <div class="code-platform">Slop.Club</div>
-        <div class="code-perk">25 free pixels</div>
-        <span class="code-value">Invite link</span>
-        <a class="code-btn" href="https://slop.club/c/tmK4lN" target="_blank" rel="noopener">Claim &rarr;</a>
-      </div>
-
-      <div class="code-card">
-        <div class="code-platform">Floyo</div>
-        <div class="code-perk">25% off for a year</div>
-        <span class="code-value">SCHMEDE25</span>
-        <a class="code-btn" href="https://www.floyo.ai/" target="_blank" rel="noopener">Claim &rarr;</a>
-        <div class="code-note">First 100 users only.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">08 //</span>
-      <div>
-        <div class="section-title">Contact</div>
-        <div class="section-desc">Business inquiries, collaborations, sponsorships, and commissions.</div>
-      </div>
-    </div>
-
-    <div class="contact-wrap">
-      <a id="contact-email" class="contact-email" href="#">loading&hellip;</a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="socials">
-      <a href="https://www.youtube.com/@schmede_AI" target="_blank" rel="noopener">youtube</a>
-      <span class="sep">//</span>
-      <a href="https://x.com/schmede_AI" target="_blank" rel="noopener">x</a>
-      <span class="sep">//</span>
-      <a href="https://civitai.com/user/schmede" target="_blank" rel="noopener">civitai</a>
-      <span class="sep">//</span>
-      <a href="#contact">contact</a>
-    </div>
-    <div class="footer-note">&copy; schmede // built with spite and HTML</div>
+    <div class="fine">&copy; schmede // built with spite and HTML</div>
   </div>
 </footer>
 
-<script>
-  // Contact email: assembled at runtime to deter scrapers
-  (function () {
-    const el = document.getElementById('contact-email');
-    if (!el) return;
-    const u = ['sc', 'hm', 'ede', '.', 'ai'].join('');
-    const d = ['g', 'ma', 'il', '.', 'com'].join('');
-    const addr = u + String.fromCharCode(64) + d;
-    el.textContent = addr;
-    el.setAttribute('href', 'mai' + 'lto:' + addr + '?subject=Business%20Inquiry');
-  })();
-</script>
-
-<script>
-  // Axolotl model carousel — rotates through 4 AxoModel releases
-  (function () {
-    // Local-first: these AxoModel previews are static (old models, won't change),
-    // so we serve the local copies as primary for speed (no cross-origin handshake
-    // to image.civitai.com, bytes come from the same origin as the HTML).
-    // Civitai URL kept as `backup` purely as belt-and-suspenders in case the local
-    // file is ever missing from the repo — the 'error' handler below swaps to it.
-    const models = [
-      { id: 666780,  name: 'AxoModel Flux',         url: 'backup/axomodel-flux-666780.mp4',         backup: 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/e52690f5-216b-48b2-b8f2-d646ee813d99/original=true/50199958.mp4' },
-      { id: 617439,  name: 'AxoModel PDXL',         url: 'backup/axomodel-pdxl-617439.mp4',         backup: 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/51c1e274-d55a-49dd-8365-c227e6bd26c0/original=true/48609238.mp4' },
-      { id: 1203823, name: 'AxoModel Illustrious',  url: 'backup/axomodel-illustrious-1203823.mp4', backup: 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/6d2f9ee3-73b8-4d04-9a81-3a0819e8ff08/original=true/60848824.mp4' },
-      { id: 367876,  name: 'AxoModel XL',           url: 'backup/axomodel-xl-367876.mp4',           backup: 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/1281ce4e-b2ec-42ee-a91d-e78b7bc4f2d9/original=true/48613275.mp4' }
-    ];
-    const ROTATE_MS = 10000;          // 10s per slide
-    const FADE_MS   = 500;             // must match .axo-slot video transition duration
-    const slot    = document.getElementById('axo-slot');
-    const videoA  = document.getElementById('axo-video-a');
-    const videoB  = document.getElementById('axo-video-b');
-    const name    = document.getElementById('axo-name');
-    const dotsEl  = document.getElementById('axo-dots');
-    const wrap    = document.getElementById('axo-carousel');
-    if (!slot || !videoA || !videoB || !name || !dotsEl || !wrap) return;
-
-    // Build dots
-    const dots = models.map((m, i) => {
-      const b = document.createElement('button');
-      b.className = 'axo-dot' + (i === 0 ? ' active' : '');
-      b.setAttribute('aria-label', m.name);
-      // stop() cancels the pending timer; onReady() will schedule the next
-      // rotation off the newly-active clip's duration once the crossfade lands.
-      // If the user clicks the already-active dot (show() no-ops), restart
-      // the schedule off the current playhead so we don't freeze.
-      b.addEventListener('click', () => {
-        stop();
-        if (i === idx && buffers[activeBuf].src) { start(); return; }
-        show(i);
-      });
-      dotsEl.appendChild(b);
-      return b;
-    });
-
-    // Double-buffer state: two <video> elements, we crossfade between them.
-    // Optimization: after each successful swap, prefetch the *next* rotation
-    // target into the now-idle buffer so the following rotation is instant
-    // (no wait for first-frame decode). Saves ~500ms-1.5s per rotation.
-    const buffers = [videoA, videoB];
-    let activeBuf = 0;
-    let idx = 0;
-    let timer = null;
-    let loadingFor = -1;               // guard against races when dots are clicked fast
-
-    // Pre-resolve to absolute URLs. video.src (the DOM property) always returns
-    // an absolute URL, so comparing against our config strings (which are
-    // relative for local files) would never match and we'd reload needlessly,
-    // causing a visible flash mid-crossfade. Resolve once up front.
-    const absPrimary = models.map(m => new URL(m.url,    location.href).href);
-    const absBackup  = models.map(m => new URL(m.backup, location.href).href);
-
-    function setMeta(i) {
-      const m = models[i];
-      name.textContent = m.name;
-      slot.setAttribute('href', 'https://civitai.com/models/' + m.id);
-      slot.setAttribute('aria-label', m.name + ' on Civitai');
-      dots.forEach((d, j) => d.classList.toggle('active', j === i));
-    }
-
-    // Warm up the idle buffer with whatever will be shown after `currentIdx`.
-    // Called after init + after every successful crossfade. Cheap if the
-    // idle buffer already has the right src (no-op).
-    function prefetchNext(currentIdx) {
-      const targetIdx = (currentIdx + 1) % models.length;
-      const idleBuf = buffers[1 - activeBuf];
-      // Skip if the idle buffer is already loaded with either the primary or backup
-      // for the target model. Compare against resolved absolute URLs.
-      if (idleBuf.src !== absPrimary[targetIdx] && idleBuf.src !== absBackup[targetIdx]) {
-        idleBuf.dataset.modelIdx = targetIdx;
-        idleBuf.dataset.fellBack = '';
-        idleBuf.src = models[targetIdx].url;
-        idleBuf.load();
-      }
-    }
-
-    // Failover: if a Civitai URL fails to load (CDN down, DNS failure, etc.),
-    // quietly swap to the local backup copy. One retry per source; no loops.
-    function attachFallback(el) {
-      el.addEventListener('error', () => {
-        const mi = Number(el.dataset.modelIdx);
-        if (!Number.isFinite(mi)) return;
-        const m = models[mi];
-        if (!m || !m.backup || el.dataset.fellBack === '1') return;
-        el.dataset.fellBack = '1';
-        el.src = m.backup;
-        el.load();
-      });
-    }
-    attachFallback(videoA);
-    attachFallback(videoB);
-
-    function show(i) {
-      if (i === idx && buffers[activeBuf].src) return;   // nothing to do
-      idx = i;
-      setMeta(i);
-
-      const m = models[i];
-      const nextEl = buffers[1 - activeBuf];
-      const curEl  = buffers[activeBuf];
-      loadingFor = i;
-      const loadToken = i;
-
-      const onReady = () => {
-        nextEl.removeEventListener('loadeddata', onReady);
-        // Bail if a newer show() call has already superseded this load
-        if (loadToken !== loadingFor) return;
-        nextEl.play().catch(() => {});
-        // Crossfade: reveal next, hide current
-        nextEl.classList.add('active');
-        curEl.classList.remove('active');
-        activeBuf = 1 - activeBuf;
-        // Schedule the NEXT rotation based on this new clip's actual duration,
-        // so the crossfade lands at the loop seam instead of mid-playthrough
-        // (which would make the clip visibly restart on screen = "jumpy").
-        scheduleNextRotation();
-        // After successful swap, warm up the idle buffer for the following rotation.
-        // Defer this until after the crossfade fully completes, otherwise reassigning
-        // src on the just-faded-out buffer blanks its visible frame mid-fade — which
-        // reads as a flash during the transition. Small margin added for CSS timing.
-        setTimeout(() => {
-          if (loadToken !== loadingFor) return;
-          prefetchNext(i);
-        }, FADE_MS + 50);
-      };
-
-      nextEl.addEventListener('loadeddata', onReady, { once: true });
-      // Only reassign src if it's actually different — avoids a reload flicker
-      // mid-crossfade. Compare against resolved absolute URLs, not config strings.
-      const alreadyLoaded = nextEl.src === absPrimary[i] || nextEl.src === absBackup[i];
-      if (!alreadyLoaded) {
-        nextEl.dataset.modelIdx = i;
-        nextEl.dataset.fellBack = '';
-        nextEl.src = m.url;
-        nextEl.load();
-      } else if (nextEl.readyState >= 2) {
-        // Already buffered (from prefetch) — fire handler manually
-        onReady();
-      }
-    }
-
-    function next()    { show((idx + 1) % models.length); }
-    function stop()    { if (timer) { clearTimeout(timer); timer = null; } }
-    // Schedule the NEXT rotation so the crossfade fires just before the
-    // currently-active clip loops. Clips are different lengths (5s / 10s / 23s),
-    // so a fixed interval would land mid-playthrough and show a visible "jump"
-    // when the clip seams back to frame 0. We target `remaining - FADE_MS` so
-    // the fade-out begins right as the loop point arrives.
-    // Floor at 4s so an ultra-short clip doesn't thrash; fall back to ROTATE_MS
-    // if duration isn't known yet (metadata still loading or network hiccup).
-    function scheduleNextRotation() {
-      stop();
-      const cur = buffers[activeBuf];
-      const dur = cur.duration;
-      const pos = cur.currentTime || 0;
-      let dwellMs;
-      if (Number.isFinite(dur) && dur > 0) {
-        const remaining = Math.max(0, dur - pos);
-        dwellMs = Math.max(4000, remaining * 1000 - FADE_MS);
-      } else {
-        dwellMs = ROTATE_MS;
-      }
-      timer = setTimeout(next, dwellMs);
-    }
-    function start()   { scheduleNextRotation(); }
-    function restart() { stop(); start(); }
-
-    // Pause on hover, resume on leave
-    wrap.addEventListener('mouseenter', stop);
-    wrap.addEventListener('mouseleave', start);
-
-    // Initial load: put the first video in buffer A, mark it active immediately.
-    // Wait for metadata before scheduling the first rotation — otherwise
-    // duration is NaN and we'd fall back to the fixed ROTATE_MS, reintroducing
-    // the loop-seam jump on the very first transition.
-    (function init() {
-      const m = models[0];
-      setMeta(0);
-      videoA.dataset.modelIdx = 0;
-      videoA.dataset.fellBack = '';
-      videoA.src = m.url;
-      videoA.classList.add('active');
-      videoA.play().catch(() => {});
-      const kickoff = () => {
-        videoA.removeEventListener('loadedmetadata', kickoff);
-        start();
-      };
-      if (videoA.readyState >= 1) {
-        start();
-      } else {
-        videoA.addEventListener('loadedmetadata', kickoff, { once: true });
-        // Safety net: if metadata never fires (unlikely), start anyway after 3s
-        setTimeout(() => { if (!timer) start(); }, 3000);
-      }
-    })();
-
-    // Kick off first prefetch after the main page/video is up — 2s delay so we
-    // don't fight videoA for bandwidth during the critical first-paint window.
-    setTimeout(() => prefetchNext(0), 2000);
-  })();
-</script>
-
-<script>
-  // Civitai stats loader
-  // Prefer civitai.com (main site) for both data and outbound links.
-  // civitai.red kept as a fallback in case .com is down.
-  // Follower and generation counts aren't in the public API; kept as
-  // manually-maintained snapshots (update these when you want).
-  (async function loadCivitaiStats() {
-    const username = 'schmede';
-    const statusEl = document.getElementById('stats-status');
-    const CACHE_KEY = 'schmede_civitai_stats_v7';
-    // civitai.red returns full data (images, articles); civitai.com's public API strips
-    // cover media and 404s on /articles. Use .red as the data source, link to .com.
-    const HOSTS = ['https://civitai.red', 'https://civitai.com'];
-    const LINK_BASE = 'https://civitai.com';
-
-    // Manual snapshots. Public API doesn't expose:
-    //  - user-level follower / generation totals
-    //  - articles (/api/v1/articles 404s; /api/trpc has no CORS header from github.io)
-    // Update these when the profile moves meaningfully. Last updated: 2026-05-22.
-    // downloads/modelCount are used as ultimate fallback if both live API
-    // AND localStorage cache are unavailable (e.g. first-time visitor during outage).
-    const MANUAL = {
-      followers: 14000,
-      generations: 309000,
-      reactions: 806800,
-      downloads: 46900,       // ultimate fallback — snapshot of total model downloads
-      modelCount: 103,        // ultimate fallback — snapshot of published model count
-      articleCount: 28,
-      articleViews: 27026,
-      asOf: 'May 2026'
-    };
-
-    // Hand-curated top models — snapshot of the top 10 by downloads at the time
-    // of the last backup refresh. Each entry has a local thumb in /backup, used
-    // two ways: (1) if a live API model card matches by id, we pass localThumb
-    // as onerror fallback so the thumb still loads when Civitai CDN is down;
-    // (2) if both the live API AND localStorage cache are unavailable, we render
-    // the models grid directly from this list. Refresh occasionally to stay current.
-    const BAKED_MODELS = [
-      { id: 1727659, name: 'Clear_Note', downloads: 2793, thumbType: 'video', localThumb: 'backup/model-1727659.mp4' },
-      { id: 1050834, name: 'cheats.safetensors (enhancer/detailer)', downloads: 2487, thumbType: 'video', localThumb: 'backup/model-1050834.mp4' },
-      { id: 1221363, name: 'Untitled Goose Game Style - Illustrious', downloads: 2173, thumbType: 'video', localThumb: 'backup/model-1221363.mp4' },
-      { id: 1307940, name: 'Animal Crossing Style - Illustrious', downloads: 1416, thumbType: 'video', localThumb: 'backup/model-1307940.mp4' },
-      { id: 1228196, name: 'Cybernetic Enhancer - Illustrious', downloads: 1287, thumbType: 'image', localThumb: 'backup/model-1228196.jpeg' },
-      { id: 1250850, name: 'Scene Queen - Illustrious', downloads: 1186, thumbType: 'video', localThumb: 'backup/model-1250850.mp4' },
-      { id: 1290767, name: 'AK-47 (AKM w/ Fixed Stock) - Illustrious', downloads: 1036, thumbType: 'image', localThumb: 'backup/model-1290767.jpeg' },
-      { id: 1260133, name: 'Pikaole Style - Illustrious', downloads: 977, thumbType: 'video', localThumb: 'backup/model-1260133.mp4' },
-      { id: 1331015, name: 'Realism Shift - Illustrious', downloads: 773, thumbType: 'video', localThumb: 'backup/model-1331015.mp4' },
-      { id: 1242942, name: 'FN P90 (Classic) - Illustrious', downloads: 732, thumbType: 'video', localThumb: 'backup/model-1242942.mp4' }
-    ];
-    // Fast lookup: model id -> local backup file
-    const MODEL_BACKUP_BY_ID = Object.fromEntries(BAKED_MODELS.map(m => [m.id, m.localThumb]));
-
-    // Hand-picked top articles (sorted by views) — covers resolved via Civitai CDN,
-    // with local backup copies in /backup (used by onerror fallback if CDN is down).
-    const BAKED_ARTICLES = [
-      { id: 9775,  title: 'Training Flux LoRas for Stubborn Concepts', views: 6899, likes: 47, cover: 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/9aecf308-0bed-4f4f-bc78-6ce2f0078ff7/width=600/cover.jpeg', backupCover: 'backup/article-9775.jpeg' },
-      { id: 14977, title: 'How I make videos and how you can too, for free*', views: 6447, likes: 64, cover: 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/dd148ced-03cc-48c0-9fbf-e81e41c83002/width=600/cover.jpeg', backupCover: 'backup/article-14977.jpeg' },
-      { id: 11864, title: 'GPT for Illustrious prompting for people who come from Flux', views: 3103, likes: 33, cover: 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/036ffee7-3d62-44d2-835c-06762787df8b/width=600/cover.jpeg', backupCover: 'backup/article-11864.jpeg' },
-      { id: 14622, title: 'Tags I like / Bidding on my favorite Illustrious checkpoint', views: 1502, likes: 41, cover: 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/0a0c05cf-afd2-4b44-9eb7-c2c51b01f83d/width=600/cover.jpeg', backupCover: 'backup/article-14622.jpeg' },
-      { id: 10312, title: 'Project Odyssey — "Nip, Cheese, and Chaos" / 3K Followers', views: 1151, likes: 8,  cover: 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/93c9a422-b62d-46a5-96fe-135598b8975e/width=600/cover.jpeg', backupCover: 'backup/article-10312.jpeg' },
-      { id: 8585,  title: 'Custom GPT for CogVideo Prompts / 1,000 Followers', views: 1040, likes: 10, cover: 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/3e32ae75-d221-4c4e-b059-4909ac34669d/width=600/cover.jpeg', backupCover: 'backup/article-8585.jpeg' },
-      { id: 12510, title: 'Flux Prompting GPT', views: 653, likes: 26, cover: 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/4dd99bc5-5525-4592-ad9c-b8946e911ffc/width=600/cover.jpeg', backupCover: 'backup/article-12510.jpeg' },
-      { id: 19971, title: 'High-effort video creation — tips & tricks / Vidu Q2', views: 568, likes: 8,  cover: 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/d011a9aa-b877-4105-9ab2-0a7030cc23c7/width=600/cover.jpeg', backupCover: 'backup/article-19971.jpeg' }
-    ];
-
-    const fetchModels = async (host) => {
-      const res = await fetch(`${host}/api/v1/models?username=${username}&limit=100`, {
-        headers: { 'Accept': 'application/json' }
-      });
-      if (!res.ok) throw new Error(host + ' models ' + res.status);
-      return (await res.json()).items || [];
-    };
-
-    const fetchArticles = async (host) => {
-      try {
-        const res = await fetch(`${host}/api/v1/articles?username=${username}&limit=100`, {
-          headers: { 'Accept': 'application/json' }
-        });
-        if (!res.ok) return [];
-        return (await res.json()).items || [];
-      } catch { return []; }
-    };
-
-    const fmt = (n) => {
-      if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
-      if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
-      return n.toLocaleString();
-    };
-
-    const render = (snap, live) => {
-      document.getElementById('stat-followers').textContent = fmt(MANUAL.followers);
-      document.getElementById('stat-generations').textContent = fmt(MANUAL.generations);
-      document.getElementById('stat-downloads').textContent = fmt(snap.downloads);
-      document.getElementById('stat-reactions').textContent = fmt(MANUAL.reactions);
-      document.getElementById('stat-models').textContent = snap.modelCount.toLocaleString();
-      document.getElementById('stat-articles').textContent = snap.articleCount.toLocaleString();
-      document.getElementById('stat-article-views').textContent = fmt(snap.articleViews);
-
-      // Build a media element (video or img) with explicit property setup so autoplay actually fires.
-      // Accepts an optional backupUrl — if the primary src fails to load (CDN outage),
-      // the element silently swaps to the backup. One-shot; won't loop.
-      const buildMedia = (url, type, backupUrl) => {
-        if (!url) return null;
-        if (type === 'video') {
-          const v = document.createElement('video');
-          v.src = url;
-          v.autoplay = true;
-          v.loop = true;
-          v.muted = true;
-          v.defaultMuted = true;
-          v.playsInline = true;
-          v.setAttribute('playsinline', '');
-          v.setAttribute('webkit-playsinline', '');
-          v.preload = 'auto';
-          v.addEventListener('loadeddata', () => { v.play().catch(() => {}); });
-          if (backupUrl) {
-            v.addEventListener('error', function onErr() {
-              v.removeEventListener('error', onErr);
-              v.src = backupUrl;
-              v.load();
-            }, { once: true });
-          }
-          return v;
-        }
-        const img = document.createElement('img');
-        img.src = url;
-        img.loading = 'lazy';
-        img.alt = '';
-        if (backupUrl) {
-          img.addEventListener('error', function onErr() {
-            img.removeEventListener('error', onErr);
-            img.src = backupUrl;
-          }, { once: true });
-        }
-        return img;
-      };
-
-      const grid = document.getElementById('models-grid');
-      grid.innerHTML = '';
-      (snap.topModels || []).slice(0, 10).forEach(m => {
-        // Inject a backup thumb if we have one baked for this model id.
-        // Covers both live data and older cached snapshots saved before backups existed.
-        if (!m.backupThumb && MODEL_BACKUP_BY_ID[m.id]) m.backupThumb = MODEL_BACKUP_BY_ID[m.id];
-        const card = document.createElement('a');
-        card.className = 'model-card';
-        card.href = m.url;
-        card.target = '_blank';
-        card.rel = 'noopener';
-        const thumb = document.createElement('div');
-        thumb.className = 'model-thumb';
-        const media = buildMedia(m.thumb, m.thumbType, m.backupThumb);
-        if (media) thumb.appendChild(media);
-        const body = document.createElement('div');
-        body.className = 'model-body';
-        body.innerHTML = `
-          <div class="model-name">${m.name}</div>
-          <div class="model-stats">${m.downloads.toLocaleString()} dl</div>`;
-        card.appendChild(thumb);
-        card.appendChild(body);
-        grid.appendChild(card);
-      });
-
-      const articlesGrid = document.getElementById('articles-grid');
-      articlesGrid.innerHTML = '';
-      const topArticles = (snap.topArticles || []).slice(0, 6);
-      if (topArticles.length === 0) {
-        articlesGrid.innerHTML = '<div class="articles-loading">No articles loaded.</div>';
-      } else {
-        topArticles.forEach(a => {
-          const card = document.createElement('a');
-          card.className = 'article-card';
-          card.href = a.url;
-          card.target = '_blank';
-          card.rel = 'noopener';
-          const thumb = document.createElement('div');
-          thumb.className = 'article-thumb';
-          const media = buildMedia(a.cover, a.coverType, a.backupCover);
-          if (media) thumb.appendChild(media);
-          const body = document.createElement('div');
-          body.className = 'article-body';
-          body.innerHTML = `
-            <div class="article-title">${a.title}</div>
-            <div class="article-meta">
-              <span class="views">${fmt(a.views)} views</span>
-            </div>`;
-          card.appendChild(thumb);
-          card.appendChild(body);
-          articlesGrid.appendChild(card);
-        });
-      }
-
-      const ts = new Date(snap.fetchedAt);
-      const fresh = ts.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-      if (live) {
-        statusEl.classList.remove('down');
-        statusEl.innerHTML = `<span class="dot"></span>Live &middot; synced from civitai.com &middot; follower/generation counts as of ${MANUAL.asOf}`;
-      } else {
-        statusEl.classList.add('down');
-        statusEl.innerHTML = `<span class="dot"></span>API unreachable &middot; showing cached snapshot from ${fresh}`;
-      }
-    };
-
-    // Articles aren't fetchable from the browser (REST endpoint 404s, tRPC has no CORS).
-    // So use the hand-curated BAKED_ARTICLES list + MANUAL totals for the articles section.
-    const bakedArticles = BAKED_ARTICLES.map(a => ({
-      title: a.title,
-      url: `${LINK_BASE}/articles/${a.id}`,
-      cover: a.cover,
-      coverType: 'image',
-      backupCover: a.backupCover,
-      views: a.views,
-      likes: a.likes
-    }));
-
-    // Stale-while-revalidate: paint cached snapshot immediately (if any),
-    // then try live in the background and re-render on success. Keeps the
-    // page fast even when Civitai is slow, and preserves content when it's down.
-    let cachedSnap = null;
-    try { cachedSnap = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch {}
-    if (cachedSnap) render(cachedSnap, false);
-
-    let liveSnap = null;
-    for (const host of HOSTS) {
-      try {
-        const models = await fetchModels(host);
-        if (!models.length) continue;
-        let downloads = 0;
-        models.forEach(m => {
-          downloads += (m.stats || {}).downloadCount || 0;
-        });
-        const topModels = [...models]
-          .sort((a, b) => (b.stats?.downloadCount || 0) - (a.stats?.downloadCount || 0))
-          .map(m => {
-            const cover = m.modelVersions?.[0]?.images?.[0] || {};
-            return {
-              id: m.id,
-              name: m.name,
-              url: `${LINK_BASE}/models/${m.id}`,
-              thumb: cover.url || '',
-              thumbType: cover.type || 'image',
-              backupThumb: MODEL_BACKUP_BY_ID[m.id] || '',
-              downloads: m.stats?.downloadCount || 0
-            };
-          });
-        liveSnap = {
-          downloads,
-          modelCount: models.length,
-          articleCount: MANUAL.articleCount || 0,
-          articleViews: MANUAL.articleViews || 0,
-          topModels,
-          topArticles: bakedArticles,
-          source: host.replace('https://', ''),
-          fetchedAt: Date.now()
-        };
-        break;
-      } catch (e) { /* try next host */ }
-    }
-
-    if (liveSnap) {
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify(liveSnap)); } catch {}
-      render(liveSnap, true);
-      return;
-    }
-
-    // No live data + we already rendered cache (if any). Done.
-    if (cachedSnap) return;
-
-    // No live, no cache — ultimate fallback. Render MANUAL snapshot so the
-    // stats section still has meaningful numbers, plus the baked articles
-    // (which have local backup covers) AND the baked model grid (which uses
-    // local-only thumbs). Site stays fully populated even during total Civitai outage.
-    const bakedModelsAsTop = BAKED_MODELS.map(m => ({
-      id: m.id,
-      name: m.name,
-      url: `${LINK_BASE}/models/${m.id}`,
-      thumb: m.localThumb,           // primary = local (no CDN attempt)
-      thumbType: m.thumbType,
-      backupThumb: '',               // no secondary backup needed
-      downloads: m.downloads
-    }));
-    const fallbackSnap = {
-      downloads:    MANUAL.downloads    || 0,
-      modelCount:   MANUAL.modelCount   || 0,
-      articleCount: MANUAL.articleCount || 0,
-      articleViews: MANUAL.articleViews || 0,
-      topModels:    bakedModelsAsTop,
-      topArticles:  bakedArticles,
-      source:       'manual-snapshot',
-      fetchedAt:    Date.now()
-    };
-    render(fallbackSnap, false);
-    statusEl.classList.add('down');
-    statusEl.innerHTML = '<span class="dot"></span>Civitai API unreachable &middot; showing manual snapshot from ' + MANUAL.asOf;
-  })();
-</script>
-
-<!-- Lightbox overlay (used by workflow thumbnails) -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Workflow viewer">
-  <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
-  <img class="lightbox-img" id="lightbox-img" alt="" hidden>
-  <video class="lightbox-video" id="lightbox-video" muted loop playsinline controls hidden></video>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video player">
+  <button class="x" id="modal-x" aria-label="Close">&times;</button>
+  <div class="box" id="modal-box"></div>
 </div>
 
 <script>
-  // Lightbox: click a workflow thumbnail to enlarge; click overlay / X / Escape to close.
-  (function () {
-    const lb = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lightbox-img');
-    const lbVid = document.getElementById('lightbox-video');
-    const lbClose = document.getElementById('lightbox-close');
-    if (!lb || !lbImg || !lbVid || !lbClose) return;
+/* ---------- ICONS (Simple Icons, CC0; Civitai is a hand-drawn hexagon mark, not in that set) ---------- */
+const ICONS = {"youtube": "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z", "x": "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z", "instagram": "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077", "tiktok": "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z", "suno": "M16.5 0C20.642 0 24 5.373 24 12h-9c0 6.627-3.358 12-7.5 12C3.358 24 0 18.627 0 12h9c0-6.627 3.358-12 7.5-12Z", "soundcloud": "M23.999 14.165c-.052 1.796-1.612 3.169-3.4 3.169h-8.18a.68.68 0 0 1-.675-.683V7.862a.747.747 0 0 1 .452-.724s.75-.513 2.333-.513a5.364 5.364 0 0 1 2.763.755 5.433 5.433 0 0 1 2.57 3.54c.282-.08.574-.121.868-.12.884 0 1.73.358 2.347.992s.948 1.49.922 2.373ZM10.721 8.421c.247 2.98.427 5.697 0 8.672a.264.264 0 0 1-.53 0c-.395-2.946-.22-5.718 0-8.672a.264.264 0 0 1 .53 0ZM9.072 9.448c.285 2.659.37 4.986-.006 7.655a.277.277 0 0 1-.55 0c-.331-2.63-.256-5.02 0-7.655a.277.277 0 0 1 .556 0Zm-1.663-.257c.27 2.726.39 5.171 0 7.904a.266.266 0 0 1-.532 0c-.38-2.69-.257-5.21 0-7.904a.266.266 0 0 1 .532 0Zm-1.647.77a26.108 26.108 0 0 1-.008 7.147.272.272 0 0 1-.542 0 27.955 27.955 0 0 1 0-7.147.275.275 0 0 1 .55 0Zm-1.67 1.769c.421 1.865.228 3.5-.029 5.388a.257.257 0 0 1-.514 0c-.21-1.858-.398-3.549 0-5.389a.272.272 0 0 1 .543 0Zm-1.655-.273c.388 1.897.26 3.508-.01 5.412-.026.28-.514.283-.54 0-.244-1.878-.347-3.54-.01-5.412a.283.283 0 0 1 .56 0Zm-1.668.911c.4 1.268.257 2.292-.026 3.572a.257.257 0 0 1-.514 0c-.241-1.262-.354-2.312-.023-3.572a.283.283 0 0 1 .563 0Z", "linktree": "m13.73635 5.85251 4.00467-4.11665 2.3248 2.3808-4.20064 4.00466h5.9085v3.30473h-5.9365l4.22865 4.10766-2.3248 2.3338L12.0005 12.099l-5.74052 5.76852-2.3248-2.3248 4.22864-4.10766h-5.9375V8.12132h5.9085L3.93417 4.11666l2.3248-2.3808 4.00468 4.11665V0h3.4727zm-3.4727 10.30614h3.4727V24h-3.4727z", "civitai": "M12 1.5 21.1 6.75v10.5L12 22.5 2.9 17.25V6.75zm0 2.31L4.9 7.9v8.2L12 20.19l7.1-4.09V7.9zm3.9 5.69h-2.2A2.3 2.3 0 0 0 12 8.75a3.25 3.25 0 0 0 0 6.5 2.3 2.3 0 0 0 1.7-.75h2.2A4.25 4.25 0 0 1 12 17a5 5 0 0 1 0-10 4.25 4.25 0 0 1 3.9 2.5z"};
+const icon = k => ICONS[k] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}"/></svg>` : '';
+document.querySelectorAll('[data-icon]').forEach(a => a.innerHTML = icon(a.dataset.icon));
 
-    function openLB(src, alt, isVideo) {
-      if (isVideo) {
-        lbVid.src = src;
-        lbVid.hidden = false;
-        lbImg.hidden = true;
-        lbVid.play().catch(() => {});
-      } else {
-        lbImg.src = src;
-        lbImg.alt = alt || '';
-        lbImg.hidden = false;
-        lbVid.hidden = true;
-      }
-      lb.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeLB() {
-      lb.classList.remove('open');
-      lbImg.removeAttribute('src');
-      lbVid.pause();
-      lbVid.removeAttribute('src');
-      lbVid.load();
-      document.body.style.overflow = '';
-    }
+/* ---------- NUMBERS: one object, one as-of date. A stats.json beside this page overrides it. ---------- */
+const STATS = {
+  asOf: '2026-11-25',
+  manualAsOf: '2026-11-25',
+  followers: { youtube: 29839, x: 13600, civitai: 14834, instagram: 1828, tiktok: 830, suno: 442, soundcloud: 96 },
+  impressions: { youtubeLifetime: 47745471, x12mo: 12100000, civitaiSinceAug17: 2000065 },
+  views: { youtubeLifetime: 10029451, instagram90d: 202013, tiktok365d: 129500, sunoPlays: 110000 },
+  awards: 7,
+  malfoid: { malfoid1: 846156, malfoid2: 630188, malfoid3: 477433 },
+  civitai: { reactions: 861247, generations: 352349, downloads: 54441, models: 104, guideRank: 41, articles: 42, articleViews: 35542 }
+};
+const PLATFORM_LINKS = {
+  youtube: ['YouTube', 'https://www.youtube.com/@schmede_AI', 'subscribers'],
+  civitai: ['Civitai', 'https://civitai.com/user/schmede', 'followers'],
+  x: ['X', 'https://x.com/schmede_AI', 'followers'],
+  instagram: ['Instagram', 'https://www.instagram.com/schmede_ai/', 'followers'],
+  tiktok: ['TikTok', 'https://www.tiktok.com/@schmede_ai', 'followers'],
+  suno: ['Suno', 'https://suno.com/@schmede', 'followers'],
+  soundcloud: ['SoundCloud', 'https://soundcloud.com/schmede_ai', 'followers']
+};
+const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n);
+const sum = o => Object.values(o).reduce((a, b) => a + (b || 0), 0);
 
-    document.querySelectorAll('.workflow-thumb').forEach(el => {
-      el.addEventListener('click', () => {
-        const caption = el.parentElement?.querySelector('.workflow-caption')?.textContent || '';
-        const v = el.querySelector('.workflow-video');
-        if (v && v.dataset.src) {
-          // Stop the hover preview cleanly, then open the video in the lightbox.
-          v.pause();
-          v.currentTime = 0;
-          el.classList.remove('is-previewing');
-          openLB(v.dataset.src, caption, true);
-          return;
-        }
-        // No video attached — fall back to showing the poster image.
-        const bg = el.style.backgroundImage || '';
-        const m = bg.match(/url\(["']?([^"')]+)["']?\)/);
-        if (m && m[1]) openLB(m[1], caption, false);
-      });
+function render(S) {
+  const set = (k, v) => document.querySelectorAll('[data-stat="' + k + '"]').forEach(el => el.textContent = v);
+  set('followersTotal', fmt(Math.floor(sum(S.followers) / 1000) * 1000));
+  set('impressionsTotal', fmt(sum(S.impressions)));
+  set('viewsTotal', fmt(sum(S.views)));
+  set('awards', S.awards);
+  Object.entries(S.malfoid).forEach(([k, v]) => set(k, fmt(v)));
+  if (S.civitai) {
+    const c = S.civitai;
+    set('civFollowers', fmt(S.followers.civitai));
+    set('civReactions', fmt(c.reactions));
+    set('civGenerations', fmt(c.generations));
+    set('civDownloads', fmt(c.downloads));
+    set('civModels', c.models);
+    set('civRank', '#' + c.guideRank);
+    set('artCount', c.articles);
+    set('artViews', fmt(c.articleViews));
+  }
+  const order = ['youtube', 'civitai', 'x', 'instagram', 'tiktok', 'suno', 'soundcloud'];
+  document.getElementById('platforms').innerHTML = order.map(k => {
+    const [name, url, unit] = PLATFORM_LINKS[k];
+    return `<a href="${url}" target="_blank" rel="noopener"><span class="ic">${icon(k)}</span>${name} <b>${fmt(S.followers[k])}</b> ${unit}</a>`;
+  }).join('');
+  const day = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const when = day(S.asOf);
+  const manual = S.manualAsOf && S.manualAsOf !== S.asOf ? ` X, Instagram, impressions and Instagram/TikTok views as of ${day(S.manualAsOf)}.` : '';
+  document.getElementById('asof').textContent =
+    `Updated ${when}.${manual} Followers: all seven platforms combined, including SoundCloud (people can follow on more than one). ` +
+    `Impressions: YouTube lifetime, X last 12 months, Civitai since Aug 17, 2026 (when Civitai started counting). ` +
+    `Views & plays: YouTube lifetime, Instagram and TikTok since the accounts opened in Oct 2026, Suno song plays.`;
+}
+render(STATS);
+fetch('stats.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.followers) render(j); }).catch(() => {});
 
-      // Hover-to-preview: load + play on pointer enter, pause + reset on leave.
-      // Touch falls through to the click-to-lightbox handler above.
-      const video = el.querySelector('.workflow-video');
-      if (video && video.dataset.src) {
-        const play = () => {
-          if (!video.src) video.src = video.dataset.src;
-          video.play().catch(() => {});
-          el.classList.add('is-previewing');
-        };
-        const stop = () => {
-          video.pause();
-          video.currentTime = 0;
-          el.classList.remove('is-previewing');
-        };
-        el.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') play(); });
-        el.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') stop(); });
-      }
+/* ---------- HERO WALL: weighted to the original work (WRATH rows first) ---------- */
+(function () {
+  const rows = [
+    ['6pTjAOCgfIM', '_A-3nQtSE6w', 'FzDZ6OoM4pI', 'y_Zqh2yORJg', 'b0H-f42T46g', 'XU-Eeo6o1oM', 'IgnLGuT30NM', 'iId2DQ0CkVM'],
+    ['8vjRQItfvu8', 'WtyLtCUQEbI', 'nN2pjtY6RT4', 'iTmcAVKpfUU', 'sdL_cwn_eBk', 'E3eOjuLJmz4', 'wffear3y12k', 'T55DmmnqToU'],
+    ['tWU5cDXVWl8', 'RcJJOw__tIc', 'yNrgQWoX7l4', '6tCVsS8X6mU', 'xqYPuFM5ZQk', 'Iy6pRj9N2A8', '6kUyIN648ow', 'os8ULNNjEWI'],
+    ['b0H-f42T46g', 'sdL_cwn_eBk', '6pTjAOCgfIM', 'E3eOjuLJmz4', 'FzDZ6OoM4pI', 'WtyLtCUQEbI', '_A-3nQtSE6w', 'XU-Eeo6o1oM']
+  ];
+  const wall = document.getElementById('wall');
+  rows.forEach(ids => {
+    const row = document.createElement('div');
+    row.className = 'wall-row';
+    [...ids, ...ids].forEach(id => {
+      const img = new Image();
+      img.src = 'img/yt/sm/' + id + '.jpg';
+      img.alt = '';
+      img.decoding = 'async';
+      row.appendChild(img);
     });
+    wall.appendChild(row);
+  });
+})();
 
-    lb.addEventListener('click', e => {
-      // Only close when clicking the backdrop or the close button, not the image itself.
-      if (e.target === lb || e.target === lbClose) closeLB();
-    });
-    lbClose.addEventListener('click', closeLB);
+/* ---------- MODELS: top 10 by all-time generations (Civitai Creator Studio, 2026-11-25). Local preview files. ---------- */
+const MODELS = [
+  { id: 1531236, name: 'Asking for Buzz, with manners', gens: 59000, dl: 2045, media: 'backup/model-1531236.mp4' },
+  { id: 1250850, name: 'Scene Queen', gens: 39175, dl: 3873, media: 'backup/model-1250850.mp4' },
+  { id: 1307940, name: 'Animal Crossing Style', gens: 38764, dl: 4435, media: 'backup/model-1307940.mp4' },
+  { id: 1221363, name: 'Untitled Goose Game Style', gens: 17305, dl: 7242, media: 'backup/model-1221363.mp4' },
+  { id: 1727659, name: 'Clear_Note', gens: 16841, dl: 4826, media: 'backup/model-1727659.mp4' },
+  { id: 1331015, name: 'Realism Shift', gens: 13282, dl: 3033, media: 'backup/model-1331015.mp4' },
+  { id: 1228196, name: 'Cybernetic Enhancer', gens: 12604, dl: 3552, media: 'backup/model-1228196.jpeg' },
+  { id: 1260133, name: 'Pikaole Style', gens: 10116, dl: 4944, media: 'backup/model-1260133.mp4' },
+  { id: 1556580, name: 'Dramatically screaming "NOOO!!!!" at the sky', gens: 7488, dl: 1186, media: 'backup/model-1556580.mp4' },
+  { id: 1290767, name: 'AK-47 (AKM w/ Fixed Stock)', gens: 7398, dl: 2696, media: 'backup/model-1290767.jpeg' }
+];
+(function () {
+  const grid = document.getElementById('models-grid');
+  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .2 });
+  MODELS.forEach(m => {
+    const a = document.createElement('a');
+    a.className = 'model rv'; a.href = 'https://civitai.com/models/' + m.id; a.target = '_blank'; a.rel = 'noopener';
+    let media;
+    if (/\.mp4$/.test(m.media)) {
+      media = document.createElement('video');
+      Object.assign(media, { src: m.media, muted: true, loop: true, playsInline: true, preload: 'metadata' });
+      media.setAttribute('muted', ''); media.setAttribute('playsinline', '');
+      vio.observe(media);
+    } else { media = new Image(); media.src = m.media; media.loading = 'lazy'; media.alt = ''; }
+    a.appendChild(media);
+    const b = document.createElement('div'); b.className = 'mb';
+    b.innerHTML = `<div class="mn"></div><div class="ms"><b>${m.gens.toLocaleString()}</b> generations · ${m.dl.toLocaleString()} dl</div>`;
+    b.querySelector('.mn').textContent = m.name;
+    a.appendChild(b); grid.appendChild(a);
+  });
+})();
 
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && lb.classList.contains('open')) closeLB();
-    });
-  })();
-</script>
+/* ---------- WRITING: top articles by views (Civitai, 2026-11-25) ---------- */
+const ARTICLES = [
+  { id: 9775, title: 'Training Flux LoRas for Stubborn Concepts', views: 6977 },
+  { id: 14977, title: 'How I make videos and how you can too, for free*', views: 6962 },
+  { id: 11864, title: 'GPT for Illustrious prompting for people who come from Flux', views: 3342 },
+  { id: 14622, title: 'Tags I like / I bid on my favorite Illustrious checkpoint', views: 1642 },
+  { id: 10312, title: 'Project Odyssey: "Nip, Cheese, and Chaos" / 3K Followers', views: 1185 },
+  { id: 36318, title: 'Malfoid Short Film', views: 1084 },
+  { id: 8585, title: 'Custom GPT for CogVideo Prompts / 1,000 Followers', views: 1050 },
+  { id: 31519, title: '"Pick up a pencil"', views: 876 }
+];
+(function () {
+  const g = document.getElementById('articles');
+  ARTICLES.forEach(x => {
+    const a = document.createElement('a');
+    a.className = 'article rv'; a.href = 'https://civitai.com/articles/' + x.id; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = `<div class="cover"><img src="backup/article-${x.id}.jpeg" alt="" loading="lazy"></div><div class="at"></div><div class="av">${x.views.toLocaleString()} views</div>`;
+    a.querySelector('.at').textContent = x.title;
+    g.appendChild(a);
+  });
+})();
 
-<!-- Back-to-top floating button -->
-<button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
+/* ---------- AWARDS ---------- */
+const AWARDS = [
+  { yt: 'hHP0n346vCU', place: 'Finalist', ev: 'BreveMente Cinefest', note: 'WRATH: Adventus · La Venuta (Italian subtitles)', links: [], feature: true },
+  { yt: 'ogyKlYApenc', place: '1st place', ev: 'Vidu x Civitai Q1ntessential', note: '60-second+ film', links: [['Article', 'https://civitai.com/articles/16349'], ['Entry', 'https://civitai.com/images/79239515']] },
+  { yt: 'NwMVHjgSSSE', place: 'Best Camera', ev: 'Vidu #Duscar', note: 'Defend Us', links: [['Vidu post', 'https://www.vidu.com/activity/3211070920503186']] },
+  { yt: 'lyczP_FJ7m0', place: 'Best in Camera Flow', ev: '#ViduQ2OnStage', note: '', links: [['Vidu post', 'https://www.vidu.com/activity?id=3031271086133097']] },
+  { yt: 'OSM-IelZYhI', place: '2nd place', ev: '#ViduQ1R2V', note: '', links: [['Vidu post', 'https://www.vidu.com/activity?id=2883970269875621']] },
+  { yt: 'YMS30o2RIsY', place: '2nd place', ev: 'Project Odyssey S2', note: 'Civitai title sponsor track', links: [['Awards', 'https://www.projectodyssey.ai/season-2-awards'], ['Entry', 'https://civitai.com/images/48755180']] },
+  { yt: '8HmmqGNrPr4', place: '3rd place // Ridge winner', ev: 'Arca Gidan II', note: '', links: [['Winners', 'https://arcagidan.com/winners']] },
+  { yt: 'Pe5fDqo6b54', place: '3rd place', ev: '#Vidu1stBDay', note: '', links: [['Vidu post', 'https://www.vidu.com/activity?id=2915306453786642']] },
+  { yt: '4f4fP7pB2QI', place: 'Honorable mention', ev: 'The Chroma Awards', note: 'Music video / pop', links: [] },
+  { yt: 'x8uau8GuTHA', place: 'Honorable mention', ev: 'Project Odyssey S2', note: 'Advertising', links: [['Awards', 'https://www.projectodyssey.ai/season-2-awards']] }
+];
+(function () {
+  const g = document.getElementById('awards-grid');
+  AWARDS.forEach(w => {
+    const d = document.createElement('div');
+    d.className = 'award' + (w.feature ? ' feature' : '');
+    const links = [['Watch', 'https://youtu.be/' + w.yt], ...w.links].map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('');
+    d.innerHTML = `<div class="tile" data-yt="${w.yt}" tabindex="0" role="button" aria-label="Play ${w.ev} entry"><div class="frame"><img src="img/yt/${w.yt}.jpg" alt="" loading="lazy"><div class="play"><i></i></div></div></div>
+      <div><div class="place">${w.place}</div><div class="ev">${w.ev}</div>${w.note ? `<div class="av mono" style="font-size:11px;color:var(--ink-3);margin-top:3px">${w.note}</div>` : ''}<div class="lk">${links}</div></div>`;
+    g.appendChild(d);
+  });
+})();
 
-<!-- Video modal: mounted once, iframe swapped in/out on open/close -->
-<div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Video player" hidden>
-  <div class="video-modal-frame" id="video-modal-frame">
-    <button class="video-modal-close" id="video-modal-close" aria-label="Close video" type="button">✕</button>
-  </div>
-</div>
+/* ---------- WORKFLOWS: hover to play, click to enlarge; the harness clip plays when in view ---------- */
+(function () {
+  const load = v => { if (!v.src && v.dataset.src) v.src = v.dataset.src; };
+  document.querySelectorAll('.wf-card').forEach(card => {
+    const v = card.querySelector('video');
+    card.addEventListener('mouseenter', () => { load(v); v.play().then(() => card.classList.add('playing')).catch(() => {}); });
+    card.addEventListener('mouseleave', () => { v.pause(); card.classList.remove('playing'); });
+  });
+  const hero = document.getElementById('wf-hero');
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { load(hero); hero.play().catch(() => {}); } else hero.pause(); }), { threshold: .35 }).observe(hero);
+  document.querySelectorAll('.wf-media[data-full]').forEach(m => {
+    const open = () => openClip(m.dataset.full);
+    m.addEventListener('click', open);
+    m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+})();
 
-<script>
-  // Click a Featured Work thumb → open a dimmed modal with a 16:9 YouTube embed.
-  // Iframe is built on open and torn down on close so audio stops cleanly.
-  (function () {
-    const thumbs = document.querySelectorAll('.feat-thumb[data-yt], .award-thumb[data-yt]');
-    const modal = document.getElementById('video-modal');
-    const frame = document.getElementById('video-modal-frame');
-    const closeBtn = document.getElementById('video-modal-close');
-    if (!thumbs.length || !modal || !frame || !closeBtn) return;
-
-    let lastTrigger = null;
-
-    const openVideo = (el) => {
-      const id = el.getAttribute('data-yt');
-      if (!id) return;
-      lastTrigger = el;
-      // Remove any previous iframe (keep the close button as the first child).
-      frame.querySelectorAll('iframe').forEach(n => n.remove());
-      const iframe = document.createElement('iframe');
-      iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
-      iframe.title = el.getAttribute('aria-label') || 'YouTube video';
-      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
-      iframe.setAttribute('allowfullscreen', '');
-      frame.appendChild(iframe);
-      modal.hidden = false;
-      // Next frame so the transition fires.
-      requestAnimationFrame(() => modal.classList.add('open'));
-      document.documentElement.style.overflow = 'hidden';
-      closeBtn.focus();
+/* ---------- AXOLOTL CAROUSEL (the origin story) ---------- */
+(function () {
+  const items = [
+    { id: 666780, name: 'AxoModel Flux', url: 'backup/axomodel-flux-666780.mp4' },
+    { id: 617439, name: 'AxoModel PDXL', url: 'backup/axomodel-pdxl-617439.mp4' },
+    { id: 1203823, name: 'AxoModel Illustrious', url: 'backup/axomodel-illustrious-1203823.mp4' },
+    { id: 367876, name: 'AxoModel XL', url: 'backup/axomodel-xl-367876.mp4' }
+  ];
+  const slot = document.getElementById('axo-slot'), nameEl = document.getElementById('axo-name');
+  const vids = [...slot.querySelectorAll('video')];
+  let i = 0, cur = 0;
+  function show(n) {
+    const it = items[n], next = vids[1 - cur];
+    next.src = it.url; next.currentTime = 0;
+    next.onloadeddata = () => {
+      next.play().catch(() => {});
+      next.classList.add('on'); vids[cur].classList.remove('on'); cur = 1 - cur;
+      nameEl.textContent = it.name; slot.href = 'https://civitai.com/models/' + it.id;
     };
+    next.onended = () => { i = (i + 1) % items.length; show(i); };
+  }
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { show(0); o.disconnect(); } }, { threshold: .2 }).observe(slot);
+})();
 
-    const closeVideo = () => {
-      modal.classList.remove('open');
-      document.documentElement.style.overflow = '';
-      // Wait for the fade-out before tearing down + hiding.
-      setTimeout(() => {
-        frame.querySelectorAll('iframe').forEach(n => n.remove());
-        modal.hidden = true;
-        if (lastTrigger) { lastTrigger.focus(); lastTrigger = null; }
-      }, 200);
-    };
+/* ---------- NAV / REVEAL ---------- */
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('solid', window.scrollY > 40);
+window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-    thumbs.forEach(el => {
-      el.addEventListener('click', () => openVideo(el));
-      el.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVideo(el); }
-      });
-    });
+/* ---------- VIDEO MODAL ---------- */
+const modal = document.getElementById('modal'), box = document.getElementById('modal-box');
+function openVid(id) {
+  box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  modal.classList.add('open'); document.body.style.overflow = 'hidden';
+}
+function openClip(src) {
+  box.innerHTML = `<video src="${src}" autoplay muted loop playsinline controls></video>`;
+  modal.classList.add('open'); document.body.style.overflow = 'hidden';
+}
+function closeVid() { modal.classList.remove('open'); box.innerHTML = ''; document.body.style.overflow = ''; }
+document.querySelectorAll('[data-yt]').forEach(t => {
+  t.addEventListener('click', () => openVid(t.dataset.yt));
+  t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVid(t.dataset.yt); } });
+});
+document.getElementById('modal-x').addEventListener('click', closeVid);
+modal.addEventListener('click', e => { if (e.target === modal) closeVid(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVid(); });
 
-    closeBtn.addEventListener('click', closeVideo);
-    modal.addEventListener('click', (e) => {
-      // Click on the dimmed backdrop (not the frame) closes.
-      if (e.target === modal) closeVideo();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.hidden) closeVideo();
-    });
-  })();
+/* ---------- CONTACT (assembled at runtime to deter scrapers) ---------- */
+(function () {
+  const el = document.getElementById('email');
+  const addr = ['sc', 'hm', 'ede', '.', 'ai'].join('') + String.fromCharCode(64) + ['g', 'ma', 'il', '.', 'com'].join('');
+  el.textContent = addr;
+  el.href = 'mai' + 'lto:' + addr + '?subject=Business%20Inquiry';
+})();
 </script>
-
-<script>
-  // Scrollspy: highlight the current nav link as sections enter the viewport.
-  (function () {
-    const links = document.querySelectorAll('.topnav-links a[href^="#"]');
-    if (!links.length) return;
-    const map = new Map();
-    links.forEach(a => {
-      const id = a.getAttribute('href').slice(1);
-      const sec = document.getElementById(id);
-      if (sec) map.set(sec, a);
-    });
-    if (!map.size) return;
-    const clearAll = () => links.forEach(a => a.classList.remove('active'));
-    const io = new IntersectionObserver((entries) => {
-      // Pick the entry closest to the top edge of the root margin band.
-      const visible = entries
-        .filter(e => e.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (!visible.length) return;
-      const link = map.get(visible[0].target);
-      if (!link) return;
-      clearAll();
-      link.classList.add('active');
-    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
-    map.forEach((_, sec) => io.observe(sec));
-  })();
-</script>
-
-<script>
-  // Back-to-top: fade the button in after scrolling past the hero.
-  (function () {
-    const btn = document.getElementById('back-to-top');
-    if (!btn) return;
-    const threshold = () => Math.min(window.innerHeight * 0.9, 700);
-    const onScroll = () => {
-      if (window.scrollY > threshold()) btn.classList.add('visible');
-      else btn.classList.remove('visible');
-    };
-    btn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  })();
-</script>
-
 </body>
 </html>
