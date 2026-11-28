@@ -455,7 +455,7 @@
           <div class="cap"><div><div class="t-latin">Non Valuerunt</div><div class="t-en">They Did Not Prevail</div></div><div class="t-meta">Trailer · 29.7K views</div></div>
         </div>
         <div class="tile rv" data-yt="_A-3nQtSE6w" tabindex="0" role="button" aria-label="Play Humilitas et Severitas · Humility and Severity">
-          <div class="frame"><img src="img/yt/_A-3nQtSE6w.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">2:28</span></div>
+          <div class="frame"><img src="img/yt/u_A-3nQtSE6w.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">2:28</span></div>
           <div class="cap"><div><div class="t-latin">Humilitas et Severitas</div><div class="t-en">Humility and Severity</div></div><div class="t-meta">Newest</div></div>
         </div>
       </div>
@@ -791,7 +791,7 @@ fetch('stats.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).the
     row.className = 'wall-row';
     [...ids, ...ids].forEach(id => {
       const img = new Image();
-      img.src = 'img/yt/sm/' + id + '.jpg';
+      img.src = 'img/yt/sm/' + (id[0] === '_' ? 'u' : '') + id + '.jpg'; // GitHub Pages skips files starting with _
       img.alt = '';
       img.decoding = 'async';
       row.appendChild(img);
