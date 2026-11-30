@@ -1,13 +1,13 @@
 {
-  "asOf": "2026-11-28",
+  "asOf": "2026-11-30",
   "followers": {
-    "youtube": 30200,
+    "youtube": 30500,
     "x": 13800,
-    "civitai": 14836,
+    "civitai": 14844,
     "instagram": 1943,
-    "tiktok": 900,
-    "suno": 442,
-    "soundcloud": 97
+    "tiktok": 923,
+    "suno": 446,
+    "soundcloud": 98
   },
   "impressions": {
     "youtubeLifetime": 49035063,
@@ -15,44 +15,46 @@
     "civitaiSinceAug17": 2166992
   },
   "views": {
-    "youtubeLifetime": 10220299,
+    "youtubeLifetime": 10368844,
     "instagram90d": 218779,
     "tiktok365d": 141500,
-    "sunoPlays": 110286
+    "sunoPlays": 110605,
+    "xVideo12mo": 2800000,
+    "soundcloudPlays": 12486
   },
   "awards": 7,
   "malfoid": {
-    "malfoid1": 848891,
-    "malfoid2": 634984,
-    "malfoid3": 481595
+    "malfoid1": 849888,
+    "malfoid2": 637225,
+    "malfoid3": 483575
   },
   "civitai": {
-    "reactions": 863822,
-    "generations": 352562,
-    "downloads": 54526,
+    "reactions": 864820,
+    "generations": 352601,
+    "downloads": 54573,
     "models": 104,
     "guideRank": 33,
     "articles": 42,
-    "articleViews": 35543
+    "articleViews": 35705
   },
   "_sources": {
     "youtube": {
-      "lastOk": "2026-11-28"
+      "lastOk": "2026-11-30"
     },
     "youtube_videos": {
-      "lastOk": "2026-11-28"
+      "lastOk": "2026-11-30"
     },
     "civitai": {
-      "lastOk": "2026-11-28"
+      "lastOk": "2026-11-30"
     },
     "tiktok": {
-      "lastOk": "2026-11-28"
+      "lastOk": "2026-11-30"
     },
     "soundcloud": {
-      "lastOk": "2026-11-28"
+      "lastOk": "2026-11-30"
     },
     "suno": {
-      "lastOk": "2026-11-28"
+      "lastOk": "2026-11-30"
     }
   },
   "manualAsOf": "2026-11-28",
@@ -61,6 +63,21 @@
     "instagram": "2026-11-28",
     "tiktokViews": "2026-11-28",
     "youtubeImpressions": "2026-11-28",
-    "civitaiImpressions": "2026-11-28"
+    "civitaiImpressions": "2026-11-28",
+    "xVideo": "2026-11-30",
+    "soundcloudPlays": "2026-11-30"
+  },
+  "music": {
+    "soundcloudTracks": 54
+  },
+  "videos": {
+    "tWU5cDXVWl8": 849888,
+    "6tCVsS8X6mU": 637225,
+    "Iy6pRj9N2A8": 483575,
+    "8vjRQItfvu8": 31496,
+    "yNrgQWoX7l4": 9177,
+    "6kUyIN648ow": 4765,
+    "xqYPuFM5ZQk": 4086,
+    "VoutM0tpkhs": 19006
   }
 }

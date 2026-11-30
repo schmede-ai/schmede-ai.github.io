@@ -79,7 +79,7 @@
   .nav-links a:hover { color: var(--ink); }
   .nav-cta { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; padding: 9px 16px; border: 1px solid var(--ink); border-radius: 999px; }
   .nav-cta:hover { background: var(--ink); color: var(--bg); }
-  @media (max-width: 760px) { .nav-links { display: none; } }
+  @media (max-width: 920px) { .nav-links { display: none; } }
   .nav-right { display: flex; align-items: center; gap: 22px; }
   .nav-social { display: flex; align-items: center; gap: 14px; }
   .nav-social a, .platforms a .ic, .socials a .ic { color: var(--ink-3); transition: color .2s; }
@@ -245,6 +245,31 @@
   .more-grid .t-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
   @media (max-width: 860px) { .more-grid { grid-template-columns: 1fr; } }
 
+  /* music */
+  .music { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .music .player { border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: #000; height: 340px; }
+  .music .player iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .music .mu-num { font-family: var(--serif); font-size: clamp(56px, 6vw, 84px); line-height: 1; }
+  .music .mu-lbl { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin-top: 10px; }
+  .music .mu-sub { font-size: 13px; color: var(--ink-3); margin-top: 6px; }
+  .music .mu-line { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; margin-top: 28px; max-width: 22ch; }
+  .music .mu-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .music .mu-links a { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--line); }
+  .music .mu-links a:hover { border-color: var(--hot); color: var(--hot); }
+  .music .mu-links svg { width: 15px; height: 15px; fill: currentColor; }
+  @media (max-width: 860px) { .music { grid-template-columns: 1fr; } .music .player { height: 300px; } }
+
+  /* live band */
+  .live-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: clamp(24px, 3vw, 36px); border: 1px solid var(--line); border-radius: 6px; background: linear-gradient(90deg, rgba(255,51,85,.12), rgba(255,51,85,0) 65%), var(--bg-2); }
+  .live-left { display: flex; align-items: center; gap: 18px; }
+  .live-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 0 rgba(255,51,85,.6); animation: pulse 2s infinite; flex: none; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,51,85,.55); } 70% { box-shadow: 0 0 0 14px rgba(255,51,85,0); } 100% { box-shadow: 0 0 0 0 rgba(255,51,85,0); } }
+  @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+  .live-tag { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--hot); }
+  .live-line { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; margin-top: 4px; }
+  .live-card .btn { display: inline-flex; align-items: center; gap: 10px; }
+  .live-card .btn svg { width: 16px; height: 16px; fill: currentColor; }
+
   /* workflows */
   .wf-feature { display: grid; grid-template-columns: 1.9fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--bg); }
   .wf-feature .wf-media { position: relative; aspect-ratio: 16/9; background: #000; cursor: zoom-in; }
@@ -270,7 +295,12 @@
   .origin { display: grid; grid-template-columns: 300px 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; margin-bottom: clamp(40px, 5vw, 60px); }
   .axo { position: relative; }
   .axo-slot { display: block; position: relative; aspect-ratio: 1/1; border-radius: 6px; overflow: hidden; background: #000; border: 1px solid var(--line); }
-  .axo-slot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .6s; }
+  .axo-slot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; }
+  .axo-slot:hover { border-color: var(--hot); }
+  .axo-dots { display: flex; gap: 8px; margin-top: 8px; }
+  .axo-dot { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: #3a3a40; cursor: pointer; transition: background .2s, transform .2s; }
+  .axo-dot:hover { background: var(--ink-2); transform: scale(1.2); }
+  .axo-dot.active { background: var(--hot); }
   .axo-slot video.on { opacity: 1; }
   .axo-name { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-top: 10px; letter-spacing: .06em; }
   .origin-text p { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 36px); line-height: 1.18; max-width: 26ch; }
@@ -346,10 +376,12 @@
     <div class="nav-links">
       <a href="#wrath">Wrath</a>
       <a href="#malfoid">Malfoid</a>
+      <a href="#awards">Awards</a>
+      <a href="#more">More work</a>
       <a href="#workflows">Workflows</a>
       <a href="#models">Models</a>
+      <a href="#live">Live</a>
       <a href="#writing">Writing</a>
-      <a href="#awards">Awards</a>
     </div>
     <div class="nav-right">
       <div class="nav-social">
@@ -368,7 +400,7 @@
 <header class="hero" id="top">
   <div class="wall" aria-hidden="true" id="wall"></div>
   <div class="wrap">
-    <div class="kicker"><span class="dot"></span>@schmede_ai // AI filmmaker · gen artist</div>
+    <div class="kicker"><span class="dot"></span>@schmede_ai // AI filmmaker · gen artist · streamer</div>
     <div class="name-row">
       <img class="name-mark" src="schmede_ai_mark_outline.png" alt="" onerror="this.remove()">
       <h1 class="name">schm<em>e</em>de<span class="ai">_ai</span></h1>
@@ -404,7 +436,7 @@
       <div class="stat rv">
         <div class="stat-num"><span data-stat="viewsTotal">10.4M</span></div>
         <div class="stat-label">Views &amp; plays</div>
-        <div class="stat-sub">YouTube, Instagram, TikTok and Suno</div>
+        <div class="stat-sub">across six platforms</div>
       </div>
       <div class="stat rv">
         <div class="stat-num"><span data-stat="awards">7</span>&times;</div>
@@ -452,7 +484,7 @@
       <div class="side">
         <div class="tile rv" data-yt="8vjRQItfvu8" tabindex="0" role="button" aria-label="Play Non Valuerunt · They Did Not Prevail">
           <div class="frame"><img src="img/yt/8vjRQItfvu8.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">1:48</span></div>
-          <div class="cap"><div><div class="t-latin">Non Valuerunt</div><div class="t-en">They Did Not Prevail</div></div><div class="t-meta">Trailer · 29.7K views</div></div>
+          <div class="cap"><div><div class="t-latin">Non Valuerunt</div><div class="t-en">They Did Not Prevail</div></div><div class="t-meta">Trailer · <span data-views="8vjRQItfvu8">29.7K</span> views</div></div>
         </div>
         <div class="tile rv" data-yt="_A-3nQtSE6w" tabindex="0" role="button" aria-label="Play Humilitas et Severitas · Humility and Severity">
           <div class="frame"><img src="img/yt/u_A-3nQtSE6w.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">2:28</span></div>
@@ -508,15 +540,15 @@
     <div class="m-grid">
       <div class="tile rv" data-yt="tWU5cDXVWl8" tabindex="0" role="button" aria-label="Play Malfoid · All I Can See">
         <div class="frame"><img src="img/yt/tWU5cDXVWl8.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">0:34</span></div>
-        <div class="cap"><div class="m-name">All I Can See<br><small class="mono" style="font-size:11px;color:var(--m-dim)">Anime ending</small></div><div class="m-views"><span data-stat="malfoid1">846K</span> <small>views</small></div></div>
+        <div class="cap"><div class="m-name">All I Can See<br><small class="mono" style="font-size:11px;color:var(--m-dim)">Anime ending</small></div><div class="m-views"><span data-views="tWU5cDXVWl8">846K</span> <small>views</small></div></div>
       </div>
       <div class="tile rv" data-yt="6tCVsS8X6mU" tabindex="0" role="button" aria-label="Play Malfoid · The Only Explanation">
         <div class="frame"><img src="img/yt/6tCVsS8X6mU.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">5:12</span></div>
-        <div class="cap"><div class="m-name">The Only Explanation<br><small class="mono" style="font-size:11px;color:var(--m-dim)">Full short film</small></div><div class="m-views"><span data-stat="malfoid2">631K</span> <small>views</small></div></div>
+        <div class="cap"><div class="m-name">The Only Explanation<br><small class="mono" style="font-size:11px;color:var(--m-dim)">Full short film</small></div><div class="m-views"><span data-views="6tCVsS8X6mU">631K</span> <small>views</small></div></div>
       </div>
       <div class="tile rv" data-yt="Iy6pRj9N2A8" tabindex="0" role="button" aria-label="Play Malfoid · Draconia Malfoy">
         <div class="frame"><img src="img/yt/Iy6pRj9N2A8.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">7:30</span></div>
-        <div class="cap"><div class="m-name">Draconia Malfoy<br><small class="mono" style="font-size:11px;color:var(--m-dim)">Anime short film</small></div><div class="m-views"><span data-stat="malfoid3">478K</span> <small>views</small></div></div>
+        <div class="cap"><div class="m-name">Draconia Malfoy<br><small class="mono" style="font-size:11px;color:var(--m-dim)">Anime short film</small></div><div class="m-views"><span data-views="Iy6pRj9N2A8">478K</span> <small>views</small></div></div>
       </div>
     </div>
 
@@ -528,34 +560,63 @@
   </div>
 </section>
 
-<!-- MORE WORK -->
-<section class="sec" id="more">
+<!-- AWARDS -->
+<section class="sec" id="awards">
   <div class="wrap">
     <div class="sec-head">
-      <div class="rv"><div class="sec-tag">03 // More work</div><h2 class="sec-title">Also made</h2></div>
+      <div class="rv"><div class="sec-tag">03 // Awards</div><h2 class="sec-title">Awards</h2></div>
+      <p class="sec-desc rv">Contest wins, festival recognition, and featured work.</p>
+    </div>
+    <div class="awards" id="awards-grid"></div>
+
+  </div>
+</section>
+
+<!-- MORE WORK -->
+<section class="sec alt" id="more">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><div class="sec-tag">04 // More work</div><h2 class="sec-title">More work</h2></div>
     </div>
     <div class="more-grid">
-      <div class="tile rv" data-yt="yNrgQWoX7l4" tabindex="0" role="button" aria-label="Play This is America">
-        <div class="frame"><img src="img/yt/yNrgQWoX7l4.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">0:37</span></div>
-        <div class="cap"><div class="t-name">This is America</div><div class="t-meta">9.1K views</div></div>
+      <div class="tile rv" data-yt="v0blUSlA6e0" tabindex="0" role="button" aria-label="Play The Advice Nobody Wants to Hear">
+        <div class="frame"><img src="img/yt/v0blUSlA6e0.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">42:41</span></div>
+        <div class="cap"><div class="t-name">The Advice Nobody Wants to Hear<br><small class="mono" style="font-size:11px;color:var(--ink-3)">How I make Malfoid with AI</small></div></div>
+      </div>
+      <div class="tile rv" data-yt="sxc8nkSRoHs" tabindex="0" role="button" aria-label="Play Redwall, Warhammer">
+        <div class="frame"><img src="img/yt/sxc8nkSRoHs.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">0:26</span></div>
+        <div class="cap"><div class="t-name">Redwall · Warhammer</div></div>
       </div>
       <div class="tile rv" data-yt="6kUyIN648ow" tabindex="0" role="button" aria-label="Play Tomie's Shadow">
         <div class="frame"><img src="img/yt/6kUyIN648ow.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">1:05</span></div>
-        <div class="cap"><div class="t-name">Tomie's Shadow · 富江の影<br><small class="mono" style="font-size:11px;color:var(--ink-3)">Music video</small></div><div class="t-meta">4.5K views</div></div>
+        <div class="cap"><div class="t-name">Tomie's Shadow · 富江の影<br><small class="mono" style="font-size:11px;color:var(--ink-3)">Music video</small></div></div>
       </div>
-      <div class="tile rv" data-yt="xqYPuFM5ZQk" tabindex="0" role="button" aria-label="Play Redwall, Outnumbered">
-        <div class="frame"><img src="img/yt/xqYPuFM5ZQk.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">0:15</span></div>
-        <div class="cap"><div class="t-name">Redwall · Outnumbered</div><div class="t-meta">4K views</div></div>
+    </div>
+    <div class="seen-h rv" id="music">// Music</div>
+    <div class="music" style="margin-top:18px">
+      <div class="player rv">
+        <iframe title="Silver and Green by schmede_ai on SoundCloud" loading="lazy" allow="autoplay; encrypted-media" scrolling="no"
+          src="https://w.soundcloud.com/player/?visual=true&amp;url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F2418921990&amp;show_artwork=true&amp;color=%23ff3355&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_reposts=false&amp;show_teaser=false"></iframe>
+      </div>
+      <div class="rv">
+        <div class="mu-num"><span data-stat="musicPlays">122.8K</span></div>
+        <div class="mu-lbl">Plays</div>
+        <div class="mu-sub">across SoundCloud and Suno · <span data-stat="scTracks">54</span> tracks on SoundCloud</div>
+        <p class="mu-line">Songs and score for WRATH and Malfoid, made alongside the films.</p>
+        <div class="mu-links">
+          <a href="https://soundcloud.com/schmede_ai" target="_blank" rel="noopener"><span data-icon="soundcloud"></span>SoundCloud</a>
+          <a href="https://suno.com/@schmede" target="_blank" rel="noopener"><span data-icon="suno"></span>Suno</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- WORKFLOWS -->
-<section class="sec alt" id="workflows">
+<section class="sec" id="workflows">
   <div class="wrap">
     <div class="sec-head">
-      <div class="rv"><div class="sec-tag">04 // Workflows</div><h2 class="sec-title">Workflows</h2></div>
+      <div class="rv"><div class="sec-tag">05 // Workflows</div><h2 class="sec-title">Workflows</h2></div>
       <p class="sec-desc rv">Sometimes, just typing prompts doesn't cut it.</p>
     </div>
 
@@ -596,10 +657,10 @@
 </section>
 
 <!-- MODELS -->
-<section class="sec" id="models">
+<section class="sec alt" id="models">
   <div class="wrap">
     <div class="sec-head">
-      <div class="rv"><div class="sec-tag">05 // Models</div><h2 class="sec-title">Models</h2></div>
+      <div class="rv"><div class="sec-tag">06 // Models</div><h2 class="sec-title">Models</h2></div>
     </div>
 
     <div class="origin rv">
@@ -609,6 +670,7 @@
           <video muted playsinline preload="auto"></video>
         </a>
         <div class="axo-name" id="axo-name">AxoModel</div>
+        <div class="axo-dots" id="axo-dots"></div>
       </div>
       <div class="origin-text">
         <p>All I wanted to do was make funny axolotl pictures. They wouldn't let me. So I learned how to train my own models.</p>
@@ -629,11 +691,30 @@
   </div>
 </section>
 
+<!-- LIVE -->
+<section class="sec" id="live">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><div class="sec-tag">07 // Live</div><h2 class="sec-title">Live</h2></div>
+    </div>
+    <div class="live-card rv">
+    <div class="live-left">
+        <span class="live-dot" aria-hidden="true"></span>
+        <div>
+          
+          <div class="live-line">I stream almost every day, making Malfoid live on YouTube.</div>
+        </div>
+      </div>
+      <a class="btn fill" href="https://www.youtube.com/@schmede_AI/live" target="_blank" rel="noopener"><span data-icon="youtube"></span>Watch live</a>
+    </div>
+  </div>
+</section>
+
 <!-- WRITING -->
 <section class="sec alt" id="writing">
   <div class="wrap">
     <div class="sec-head">
-      <div class="rv"><div class="sec-tag">06 // Writing</div><h2 class="sec-title">Writing</h2></div>
+      <div class="rv"><div class="sec-tag">08 // Writing</div><h2 class="sec-title">Writing</h2></div>
       <p class="sec-desc rv">Tutorials, workflow breakdowns, and process writeups on Civitai. <strong><span data-stat="artCount">42</span> articles, <span data-stat="artViews">35.5K</span> views.</strong></p>
     </div>
     <div class="articles" id="articles"></div>
@@ -641,20 +722,17 @@
   </div>
 </section>
 
-<!-- AWARDS -->
-<section class="sec" id="awards">
+<!-- AS SEEN ON -->
+<section class="sec" id="seen">
   <div class="wrap">
     <div class="sec-head">
-      <div class="rv"><div class="sec-tag">07 // Recognition</div><h2 class="sec-title">Awards</h2></div>
-      <p class="sec-desc rv">Contest wins, festival recognition, and featured work.</p>
+      <div class="rv"><div class="sec-tag">09 // As seen on</div><h2 class="sec-title">As seen on</h2></div>
+      <p class="sec-desc rv">Guest appearances and interviews.</p>
     </div>
-    <div class="awards" id="awards-grid"></div>
-
-    <div class="seen-h rv">// As seen on: guest appearances and interviews</div>
-    <div class="seen">
+    <div class="seen" style="margin-top:0">
       <div class="tile rv" data-yt="VoutM0tpkhs" tabindex="0" role="button" aria-label="Play Making Malfoid with Schmede AI on Valliant Renegade">
         <div class="frame"><img src="img/yt/VoutM0tpkhs.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="dur">32:01</span></div>
-        <div class="cap"><div class="t-name" style="font-family:var(--serif);font-size:20px">Valliant Renegade // Making Malfoid</div><div class="t-meta mono" style="font-size:11px;color:var(--ink-3);white-space:nowrap">18.6K views</div></div>
+        <div class="cap"><div class="t-name" style="font-family:var(--serif);font-size:20px">Valliant Renegade // Making Malfoid</div></div>
       </div>
       <div class="tile rv" data-yt="CljzZTiem8A" tabindex="0" role="button" aria-label="Play Civitai stream interview">
         <div class="frame"><img src="img/yt/CljzZTiem8A.jpg" alt="" loading="lazy"><div class="play"><i></i></div></div>
@@ -672,7 +750,7 @@
 <section class="sec alt" id="perks">
   <div class="wrap">
     <div class="sec-head">
-      <div class="rv"><div class="sec-tag">08 // Links</div><h2 class="sec-title">Affiliate links</h2></div>
+      <div class="rv"><div class="sec-tag">10 // Affiliate links</div><h2 class="sec-title">Affiliate links</h2></div>
       <p class="sec-desc rv">The tools I actually use. Signing up through these supports me, and some come with a bonus for you.</p>
     </div>
     <div class="perks rv">
@@ -749,7 +827,10 @@ function render(S) {
   set('impressionsTotal', fmt(sum(S.impressions)));
   set('viewsTotal', fmt(sum(S.views)));
   set('awards', S.awards);
-  Object.entries(S.malfoid).forEach(([k, v]) => set(k, fmt(v)));
+  const vids = S.videos || {};
+  document.querySelectorAll('[data-views]').forEach(el => { const v = vids[el.dataset.views]; if (v) el.textContent = fmt(v); });
+  if (S.views) set('musicPlays', fmt((S.views.soundcloudPlays || 0) + (S.views.sunoPlays || 0)));
+  if (S.music && S.music.soundcloudTracks) set('scTracks', S.music.soundcloudTracks);
   if (S.civitai) {
     const c = S.civitai;
     set('civFollowers', fmt(S.followers.civitai));
@@ -772,7 +853,7 @@ function render(S) {
   document.getElementById('asof').textContent =
     `Updated ${when}.${manual} Followers: all seven platforms combined, including SoundCloud (people can follow on more than one). ` +
     `Impressions: YouTube lifetime, X last 12 months, Civitai since Aug 17, 2026 (when Civitai started counting). ` +
-    `Views & plays: YouTube lifetime, Instagram and TikTok since the accounts opened in Oct 2026, Suno song plays.`;
+    `Views & plays: YouTube lifetime, X video views over the last 12 months, Instagram and TikTok since the accounts opened in Oct 2026, Suno and SoundCloud song plays.`;
 }
 render(STATS);
 fetch('stats.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.followers) render(j); }).catch(() => {});
@@ -906,19 +987,38 @@ const AWARDS = [
     { id: 1203823, name: 'AxoModel Illustrious', url: 'backup/axomodel-illustrious-1203823.mp4' },
     { id: 367876, name: 'AxoModel XL', url: 'backup/axomodel-xl-367876.mp4' }
   ];
+  // Like the v2 site (his preference, 2026-11-30): each clip cropped to fill the square, one dot per model to jump
+  // straight to it, hover pauses the rotation. A clip plays to its end, then the next one crossfades in.
   const slot = document.getElementById('axo-slot'), nameEl = document.getElementById('axo-name');
+  const dotsEl = document.getElementById('axo-dots'), wrap = slot.parentElement;
   const vids = [...slot.querySelectorAll('video')];
-  let i = 0, cur = 0;
-  function show(n) {
-    const it = items[n], next = vids[1 - cur];
-    next.src = it.url; next.currentTime = 0;
-    next.onloadeddata = () => {
-      next.play().catch(() => {});
-      next.classList.add('on'); vids[cur].classList.remove('on'); cur = 1 - cur;
-      nameEl.textContent = it.name; slot.href = 'https://civitai.com/models/' + it.id;
-    };
-    next.onended = () => { i = (i + 1) % items.length; show(i); };
+  let idx = -1, cur = 0, token = 0, hovering = false, pendingNext = false;
+  const dots = items.map((it, n) => {
+    const b = document.createElement('button');
+    b.className = 'axo-dot'; b.setAttribute('aria-label', it.name);
+    b.addEventListener('click', () => show(n));
+    dotsEl.appendChild(b); return b;
+  });
+  function next() {
+    if (hovering) { pendingNext = true; const v = vids[cur]; v.currentTime = 0; v.play().catch(() => {}); return; }
+    show((idx + 1) % items.length);
   }
+  function show(n) {
+    if (n === idx) return;
+    const it = items[n], incoming = vids[1 - cur], my = ++token;
+    idx = n;
+    dots.forEach((d, j) => d.classList.toggle('active', j === n));
+    nameEl.textContent = it.name; slot.href = 'https://civitai.com/models/' + it.id;
+    incoming.onloadeddata = () => {
+      if (my !== token) return;
+      incoming.play().catch(() => {});
+      incoming.classList.add('on'); vids[cur].classList.remove('on'); vids[cur].onended = null; cur = 1 - cur;
+    };
+    incoming.onended = () => { if (my === token) next(); };
+    incoming.src = it.url; incoming.load();
+  }
+  wrap.addEventListener('mouseenter', () => { hovering = true; });
+  wrap.addEventListener('mouseleave', () => { hovering = false; if (pendingNext) { pendingNext = false; next(); } });
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { show(0); o.disconnect(); } }, { threshold: .2 }).observe(slot);
 })();
 
