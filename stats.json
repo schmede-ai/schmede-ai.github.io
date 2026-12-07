@@ -1,80 +1,80 @@
 {
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-07",
   "followers": {
-    "youtube": 30500,
-    "x": 13800,
-    "civitai": 14844,
-    "instagram": 1943,
-    "tiktok": 923,
-    "suno": 446,
-    "soundcloud": 98
+    "youtube": 31000,
+    "x": 13900,
+    "civitai": 14892,
+    "instagram": 2056,
+    "tiktok": 1015,
+    "suno": 452,
+    "soundcloud": 99
   },
   "impressions": {
-    "youtubeLifetime": 49035063,
-    "x12mo": 12200000,
-    "civitaiSinceAug17": 2166992
+    "youtubeLifetime": 51377053,
+    "x12mo": 12600000,
+    "civitaiSinceAug17": 2592392
   },
   "views": {
-    "youtubeLifetime": 10368844,
-    "instagram90d": 218779,
-    "tiktok365d": 141500,
-    "sunoPlays": 110605,
+    "youtubeLifetime": 10667139,
+    "instagram90d": 248598,
+    "tiktok365d": 160000,
+    "sunoPlays": 112671,
     "xVideo12mo": 2800000,
-    "soundcloudPlays": 12486
+    "soundcloudPlays": 13217
   },
   "awards": 7,
   "malfoid": {
-    "malfoid1": 849888,
-    "malfoid2": 637225,
-    "malfoid3": 483575
+    "malfoid1": 852441,
+    "malfoid2": 642516,
+    "malfoid3": 487987
   },
   "civitai": {
-    "reactions": 864820,
-    "generations": 352601,
-    "downloads": 54573,
+    "reactions": 870462,
+    "generations": 353097,
+    "downloads": 55189,
     "models": 104,
     "guideRank": 33,
-    "articles": 42,
-    "articleViews": 35705
+    "articles": 44,
+    "articleViews": 38965
   },
   "_sources": {
     "youtube": {
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-07"
     },
     "youtube_videos": {
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-07"
     },
     "civitai": {
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-07"
     },
     "tiktok": {
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-07"
     },
     "soundcloud": {
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-07"
     },
     "suno": {
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-07"
     }
   },
-  "manualAsOf": "2026-11-28",
+  "manualAsOf": "2026-12-07",
   "_manual": {
-    "x": "2026-11-28",
-    "instagram": "2026-11-28",
-    "tiktokViews": "2026-11-28",
-    "youtubeImpressions": "2026-11-28",
-    "civitaiImpressions": "2026-11-28",
-    "xVideo": "2026-11-30",
-    "soundcloudPlays": "2026-11-30"
+    "x": "2026-12-07",
+    "instagram": "2026-12-07",
+    "tiktokViews": "2026-12-07",
+    "youtubeImpressions": "2026-12-07",
+    "civitaiImpressions": "2026-12-07",
+    "xVideo": "2026-12-07",
+    "soundcloudPlays": "2026-12-07"
   },
   "music": {
-    "soundcloudTracks": 54
+    "soundcloudTracks": 57
   },
   "videos": {
-    "tWU5cDXVWl8": 849888,
-    "6tCVsS8X6mU": 637225,
-    "Iy6pRj9N2A8": 483575,
-    "8vjRQItfvu8": 31496,
+    "tWU5cDXVWl8": 852441,
+    "6tCVsS8X6mU": 642516,
+    "Iy6pRj9N2A8": 487987,
+    "8vjRQItfvu8": 34734,
     "yNrgQWoX7l4": 9177,
     "6kUyIN648ow": 4765,
     "xqYPuFM5ZQk": 4086,
